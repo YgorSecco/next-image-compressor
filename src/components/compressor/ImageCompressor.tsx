@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useDictionary } from "@/components/providers/LanguageProvider";
 import { Dropzone } from "./Dropzone";
-import { ImageThumbnail } from "./ImageThumbnail";
 import { CompressionControls } from "./CompressionControls";
 import { CompressionResultCard } from "./CompressionResultCard";
 import type { OutputFormat, SelectedImage } from "@/lib/compression/types";
@@ -154,9 +153,14 @@ export function ImageCompressor() {
         {dict.compressor.dropPrimary}
       </h2>
 
-      <Dropzone onFiles={handleFiles} />
+      <Dropzone
+        onFiles={handleFiles}
+        images={images}
+        onRemove={handleRemove}
+        onClearAll={handleClearAll}
+      />
 
-      {total > 0 ? (
+      {total > 0 && (
         <>
           <div
             aria-live="polite"
@@ -164,12 +168,6 @@ export function ImageCompressor() {
             className="text-xs font-mono text-text-muted"
           >
             {isBusy ? dict.compressor.progress(doneCount, total) : null}
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-            {images.map((image) => (
-              <ImageThumbnail key={image.id} image={image} onRemove={handleRemove} />
-            ))}
           </div>
 
           <CompressionControls
@@ -180,7 +178,6 @@ export function ImageCompressor() {
             onQualityChange={setQuality}
             onFormatChange={setOutputFormat}
             onCompress={handleCompress}
-            onClearAll={handleClearAll}
           />
 
           {completedResults.length > 0 && (
@@ -191,10 +188,6 @@ export function ImageCompressor() {
             </div>
           )}
         </>
-      ) : (
-        <p className="text-center text-sm text-text-muted">
-          {dict.compressor.noImagesYet}
-        </p>
       )}
     </section>
   );

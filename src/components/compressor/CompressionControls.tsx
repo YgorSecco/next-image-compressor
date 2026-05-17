@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2, Sparkles, Trash2 } from "lucide-react";
+import { Loader2, Sparkles } from "lucide-react";
 import { useDictionary } from "@/components/providers/LanguageProvider";
 import type { OutputFormat } from "@/lib/compression/types";
 
@@ -12,7 +12,6 @@ interface CompressionControlsProps {
   onQualityChange: (value: number) => void;
   onFormatChange: (value: OutputFormat) => void;
   onCompress: () => void;
-  onClearAll: () => void;
 }
 
 const FORMAT_OPTIONS: OutputFormat[] = ["jpeg", "webp", "avif"];
@@ -25,7 +24,6 @@ export function CompressionControls({
   onQualityChange,
   onFormatChange,
   onCompress,
-  onClearAll,
 }: CompressionControlsProps) {
   const dict = useDictionary();
 
@@ -84,17 +82,7 @@ export function CompressionControls({
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between pt-2 border-t border-border">
-        <button
-          type="button"
-          onClick={onClearAll}
-          disabled={!hasImages || isBusy}
-          className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text-muted hover:text-danger hover:border-danger/40 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-        >
-          <Trash2 size={14} aria-hidden />
-          {dict.compressor.clearAll}
-        </button>
-
+      <div className="flex justify-end pt-2 border-t border-border">
         <button
           type="button"
           onClick={onCompress}
