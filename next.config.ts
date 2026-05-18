@@ -1,8 +1,13 @@
 import type { NextConfig } from "next";
+import path from "node:path";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
   output: "export",
+  // Pin tracing root to this project so Next.js doesn't escape to a parent
+  // directory if it finds another lockfile in the build environment (Amplify,
+  // CI, monorepos). Suppresses the "inferred workspace root" warning.
+  outputFileTracingRoot: path.resolve(import.meta.dirname),
   images: {
     unoptimized: true,
   },

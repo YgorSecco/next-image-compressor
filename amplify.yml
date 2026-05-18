@@ -1,4 +1,9 @@
 version: 1
+# Static export deployment (output: 'export' in next.config.ts).
+# IMPORTANT: In the Amplify Console, set App settings > General settings >
+# Framework to "Web" (not "Next.js - SSR"). Otherwise Amplify's SSR adapter
+# will look for required-server-files.json and fail with:
+#   "Can't find required-server-files.json in build output directory"
 frontend:
   phases:
     preBuild:
@@ -8,6 +13,9 @@ frontend:
     build:
       commands:
         - npm run build
+        # Safety net: if Amplify still runs an SSR check, place the manifest
+        # where it expects to find it. Harmless for true static deploys.
+        - 'cp -f .next/required-server-files.json out/required-server-files.json || true'
   artifacts:
     baseDirectory: out
     files:
