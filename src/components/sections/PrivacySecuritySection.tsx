@@ -50,15 +50,23 @@ export function PrivacySecuritySection() {
           return (
             <div
               key={card.title}
-              className="rounded-xl border border-border bg-surface-elevated p-4 space-y-2"
+              className="relative overflow-hidden rounded-xl border border-border bg-surface-elevated p-4"
             >
-              <div className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface text-accent">
-                <Icon size={16} aria-hidden />
+              {/* Background icon decoration */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -bottom-10 -right-10 rotate-[15deg] select-none text-accent opacity-[0.12]"
+              >
+                <Icon size={160} strokeWidth={1.5} />
               </div>
-              <h3 className="font-heading text-base font-semibold text-text-high-contrast">
-                {card.title}
-              </h3>
-              <p className="text-xs text-text-muted leading-relaxed">{card.body}</p>
+
+              {/* Content sits above the decoration */}
+              <div className="relative z-10 space-y-2">
+                <h3 className="font-heading text-base font-semibold text-text-high-contrast">
+                  {card.title}
+                </h3>
+                <p className="text-xs text-text-muted leading-relaxed">{card.body}</p>
+              </div>
             </div>
           );
         })}
