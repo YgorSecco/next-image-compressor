@@ -14,9 +14,9 @@ export function HeroSection() {
 
   return (
     <section className="text-center space-y-6 pt-4 md:pt-8">
-      <p className="text-xs font-mono uppercase tracking-[0.3em] text-accent">
+      {/* <p className="text-xs font-mono uppercase tracking-[0.3em] text-accent">
         {hero.eyebrow}
-      </p>
+      </p> */}
       <h1 className="font-heading font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight leading-[1.05] text-text-high-contrast max-w-4xl mx-auto">
         {hero.heading}
       </h1>
