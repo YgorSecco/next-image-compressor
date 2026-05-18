@@ -6,8 +6,10 @@ import decodePng from "@jsquash/png/decode";
 import encodePng from "@jsquash/png/encode";
 import decodeWebp from "@jsquash/webp/decode";
 import encodeWebp from "@jsquash/webp/encode";
-import decodeAvif from "@jsquash/avif/decode";
-import encodeAvif from "@jsquash/avif/encode";
+
+// AVIF encoder/decoder are dynamically imported below. @jsquash/avif's encoder
+// spawns its own multithreaded worker, which forms a webpack chunk cycle if
+// imported at the top level of this worker module.
 
 import type { CompressionRequest, CompressionResponse, OutputFormat } from "./types";
 
@@ -23,6 +25,7 @@ async function decode(buffer: ArrayBuffer, sourceType: string): Promise<ImageDat
   } else if (type.includes("webp")) {
     decoded = await decodeWebp(buffer);
   } else if (type.includes("avif")) {
+    const { default: decodeAvif } = await import("@jsquash/avif/decode");
     decoded = await decodeAvif(buffer);
   } else {
     // Last-resort try-all: jpeg, png, webp.
@@ -56,6 +59,7 @@ async function encode(imageData: ImageData, format: OutputFormat, quality: numbe
     // PNG is lossless; quality is ignored.
     return encodePng(imageData);
   }
+  const { default: encodeAvif } = await import("@jsquash/avif/encode");
   return encodeAvif(imageData, { quality: clampedQuality });
 }
 
