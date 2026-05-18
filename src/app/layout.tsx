@@ -4,6 +4,7 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { INLINE_THEME_SCRIPT } from "@/lib/theme";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { LoadingScreen } from "@/components/ui/LoadingScreen";
 import { SITE_URL, GITHUB_URL, LINKEDIN_URL } from "@/lib/constants";
 import { organizationLd, websiteLd } from "@/lib/seo/json-ld";
 import { hreflangAlternates } from "@/lib/seo/hreflang";
@@ -92,12 +93,13 @@ export default function RootLayout({
               organizationLd({
                 name: "Ygor Secco",
                 sameAs: [GITHUB_URL, LINKEDIN_URL],
-              }),
+              })
             ),
           }}
         />
       </head>
       <body className="font-sans bg-bg text-text min-h-screen flex flex-col">
+        {/* <LoadingScreen /> */}
         <ThemeProvider>{children}</ThemeProvider>
         {ADSENSE_CLIENT && (
           <Script

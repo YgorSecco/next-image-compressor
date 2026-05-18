@@ -16,7 +16,7 @@ import {
  *
  * For no-JS crawlers the static HTML also emits a <meta http-equiv="refresh">
  * targeting the default locale so the crawler still discovers the canonical
- * `/${DEFAULT_LOCALE}/` URL.
+ * `/${DEFAULT_LOCALE}` URL.
  */
 export function LocaleRedirect() {
   useEffect(() => {
@@ -29,7 +29,7 @@ export function LocaleRedirect() {
         target = detectLocale(navigator.language);
       }
     } catch {}
-    window.location.replace(`/${target}/`);
+    window.location.replace(`/${target}`);
   }, []);
 
   return (
@@ -38,12 +38,15 @@ export function LocaleRedirect() {
         For crawlers that don't execute JS: a meta refresh sends them to the
         English version. JS-capable user agents redirect via the effect above
         based on stored preference / navigator.language.
+        IMPORTANT: no trailing slash — Next.js static export emits flat
+        `.html` files (e.g. out/en.html), so `/en/` would 404 and a SPA-style
+        Amplify rewrite would loop back to `/`.
       */}
-      <meta httpEquiv="refresh" content={`0; url=/${DEFAULT_LOCALE}/`} />
+      <meta httpEquiv="refresh" content={`0; url=/${DEFAULT_LOCALE}`} />
       <noscript>
         <p style={{ padding: "2rem", textAlign: "center" }}>
           Redirecting to{" "}
-          <a href={`/${DEFAULT_LOCALE}/`}>{`/${DEFAULT_LOCALE}/`}</a>...
+          <a href={`/${DEFAULT_LOCALE}`}>{`/${DEFAULT_LOCALE}`}</a>...
         </p>
       </noscript>
     </>
