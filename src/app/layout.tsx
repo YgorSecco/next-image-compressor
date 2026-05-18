@@ -6,6 +6,7 @@ import { INLINE_THEME_SCRIPT } from "@/lib/theme";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { LanguageProvider } from "@/components/providers/LanguageProvider";
 import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
 
 const inter = Inter({ subsets: ["latin"], variable: "--next-font-inter" });
 const spaceGrotesk = Space_Grotesk({
@@ -18,7 +19,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const SITE_URL = "https://secco.tech";
-const TITLE = "Private Image Compressor | secco.tech";
+const TITLE = "Compress | secco.tech";
 const DESCRIPTION =
   "Compress images locally in your browser. No upload, no account, no payment, no limits.";
 
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: TITLE,
-    template: "%s | secco.tech",
+    template: "%s | Compress",
   },
   description: DESCRIPTION,
   openGraph: {
@@ -61,6 +62,7 @@ export default function RootLayout({
       <body className="font-sans bg-bg text-text min-h-screen flex flex-col">
         <ThemeProvider>
           <LanguageProvider>
+            <Header />
             <div className="flex-1">{children}</div>
             <Footer />
           </LanguageProvider>

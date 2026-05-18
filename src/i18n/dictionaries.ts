@@ -77,13 +77,13 @@ const EN_LEGAL: Dictionary["legal"] = {
 
 const en: Dictionary = {
   meta: {
-    homeTitle: "Private Image Compressor | secco.tech",
+    homeTitle: "Compress | secco.tech",
     homeDescription:
       "Compress images locally in your browser. No upload, no account, no payment, no limits.",
-    privacyTitle: "Privacy Policy | Private Image Compressor",
+    privacyTitle: "Privacy Policy | Compress",
     privacyDescription:
       "Learn how the private browser-based image compressor handles files locally without server uploads.",
-    termsTitle: "Terms of Use | Private Image Compressor",
+    termsTitle: "Terms of Use | Compress",
     termsDescription:
       "Read the terms for using the free browser-based image compression tool.",
   },
@@ -204,11 +204,11 @@ const en: Dictionary = {
 const zh: Dictionary = {
   ...en,
   meta: {
-    homeTitle: "私密图片压缩器 | secco.tech",
+    homeTitle: "Compress | secco.tech",
     homeDescription: "在浏览器中本地压缩图片。不上传、无账户、不收费、无限制。",
-    privacyTitle: "隐私政策 | 私密图片压缩器",
+    privacyTitle: "隐私政策 | Compress",
     privacyDescription: "了解这款私密浏览器图片压缩器如何在本地处理文件,无需上传到服务器。",
-    termsTitle: "使用条款 | 私密图片压缩器",
+    termsTitle: "使用条款 | Compress",
     termsDescription: "阅读这款免费浏览器图片压缩工具的使用条款。",
   },
   hero: {
@@ -296,13 +296,13 @@ const zh: Dictionary = {
 const hi: Dictionary = {
   ...en,
   meta: {
-    homeTitle: "निजी इमेज कंप्रेसर | secco.tech",
+    homeTitle: "Compress | secco.tech",
     homeDescription:
       "अपने ब्राउज़र में लोकल इमेज कंप्रेस करें। न अपलोड, न खाता, न भुगतान, न सीमा।",
-    privacyTitle: "गोपनीयता नीति | निजी इमेज कंप्रेसर",
+    privacyTitle: "गोपनीयता नीति | Compress",
     privacyDescription:
       "जानें कि यह निजी ब्राउज़र-आधारित इमेज कंप्रेसर बिना सर्वर अपलोड के फ़ाइलें कैसे संभालता है।",
-    termsTitle: "उपयोग की शर्तें | निजी इमेज कंप्रेसर",
+    termsTitle: "उपयोग की शर्तें | Compress",
     termsDescription: "मुफ़्त ब्राउज़र-आधारित इमेज कंप्रेशन टूल की शर्तें पढ़ें।",
   },
   hero: {
@@ -393,13 +393,13 @@ const hi: Dictionary = {
 const es: Dictionary = {
   ...en,
   meta: {
-    homeTitle: "Compresor de imágenes privado | secco.tech",
+    homeTitle: "Compress | secco.tech",
     homeDescription:
       "Comprime imágenes localmente en tu navegador. Sin subida, sin cuenta, sin pago, sin límites.",
-    privacyTitle: "Política de privacidad | Compresor de imágenes privado",
+    privacyTitle: "Política de privacidad | Compress",
     privacyDescription:
       "Conoce cómo el compresor privado basado en el navegador maneja los archivos localmente, sin subirlos a un servidor.",
-    termsTitle: "Términos de uso | Compresor de imágenes privado",
+    termsTitle: "Términos de uso | Compress",
     termsDescription:
       "Lee los términos para usar la herramienta gratuita de compresión de imágenes basada en el navegador.",
   },
@@ -493,13 +493,13 @@ const es: Dictionary = {
 const fr: Dictionary = {
   ...en,
   meta: {
-    homeTitle: "Compresseur d'images privé | secco.tech",
+    homeTitle: "Compress | secco.tech",
     homeDescription:
       "Compressez des images localement dans votre navigateur. Pas d'envoi, pas de compte, pas de paiement, pas de limites.",
-    privacyTitle: "Politique de confidentialité | Compresseur d'images privé",
+    privacyTitle: "Politique de confidentialité | Compress",
     privacyDescription:
       "Découvrez comment le compresseur d'images privé basé sur le navigateur gère vos fichiers localement, sans téléversement.",
-    termsTitle: "Conditions d'utilisation | Compresseur d'images privé",
+    termsTitle: "Conditions d'utilisation | Compress",
     termsDescription:
       "Lisez les conditions d'utilisation de l'outil gratuit de compression d'images basé sur le navigateur.",
   },
@@ -593,13 +593,13 @@ const fr: Dictionary = {
 const ar: Dictionary = {
   ...en,
   meta: {
-    homeTitle: "ضاغط صور خاص | secco.tech",
+    homeTitle: "Compress | secco.tech",
     homeDescription:
       "اضغط الصور محليًا في متصفحك. بدون رفع، بدون حساب، بدون دفع، بدون حدود.",
-    privacyTitle: "سياسة الخصوصية | ضاغط صور خاص",
+    privacyTitle: "سياسة الخصوصية | Compress",
     privacyDescription:
       "تعرّف على كيفية تعامل ضاغط الصور الخاص المعتمد على المتصفح مع ملفاتك محليًا دون رفعها.",
-    termsTitle: "شروط الاستخدام | ضاغط صور خاص",
+    termsTitle: "شروط الاستخدام | Compress",
     termsDescription: "اقرأ شروط استخدام أداة ضغط الصور المجانية المعتمدة على المتصفح.",
   },
   hero: {
@@ -689,13 +689,13 @@ const ar: Dictionary = {
 const bn: Dictionary = {
   ...en,
   meta: {
-    homeTitle: "ব্যক্তিগত ইমেজ কম্প্রেসর | secco.tech",
+    homeTitle: "Compress | secco.tech",
     homeDescription:
       "আপনার ব্রাউজারে স্থানীয়ভাবে ছবি কম্প্রেস করুন। কোনো আপলোড নেই, কোনো অ্যাকাউন্ট নেই, কোনো পেমেন্ট নেই, কোনো সীমা নেই।",
-    privacyTitle: "গোপনীয়তা নীতি | ব্যক্তিগত ইমেজ কম্প্রেসর",
+    privacyTitle: "গোপনীয়তা নীতি | Compress",
     privacyDescription:
       "জানুন কীভাবে এই ব্যক্তিগত ব্রাউজার-ভিত্তিক ইমেজ কম্প্রেসর সার্ভারে আপলোড ছাড়াই ফাইল হ্যান্ডল করে।",
-    termsTitle: "ব্যবহারের শর্তাবলী | ব্যক্তিগত ইমেজ কম্প্রেসর",
+    termsTitle: "ব্যবহারের শর্তাবলী | Compress",
     termsDescription: "ফ্রি ব্রাউজার-ভিত্তিক ইমেজ কম্প্রেশন টুল ব্যবহারের শর্তাবলী পড়ুন।",
   },
   hero: {
@@ -785,13 +785,13 @@ const bn: Dictionary = {
 const pt: Dictionary = {
   ...en,
   meta: {
-    homeTitle: "Compressor de imagens privado | secco.tech",
+    homeTitle: "Compress | secco.tech",
     homeDescription:
       "Comprima imagens localmente no seu navegador. Sem upload, sem conta, sem pagamento, sem limites.",
-    privacyTitle: "Política de privacidade | Compressor de imagens privado",
+    privacyTitle: "Política de privacidade | Compress",
     privacyDescription:
       "Saiba como o compressor de imagens privado baseado no navegador lida com seus arquivos localmente, sem upload.",
-    termsTitle: "Termos de uso | Compressor de imagens privado",
+    termsTitle: "Termos de uso | Compress",
     termsDescription:
       "Leia os termos para usar a ferramenta gratuita de compressão de imagens baseada no navegador.",
   },
@@ -884,13 +884,13 @@ const pt: Dictionary = {
 const ru: Dictionary = {
   ...en,
   meta: {
-    homeTitle: "Приватный сжиматель изображений | secco.tech",
+    homeTitle: "Compress | secco.tech",
     homeDescription:
       "Сжимайте изображения локально в браузере. Без загрузки, без аккаунта, без оплаты, без ограничений.",
-    privacyTitle: "Политика конфиденциальности | Приватный сжиматель изображений",
+    privacyTitle: "Политика конфиденциальности | Compress",
     privacyDescription:
       "Узнайте, как браузерный сжиматель изображений обрабатывает ваши файлы локально, без отправки на сервер.",
-    termsTitle: "Условия использования | Приватный сжиматель изображений",
+    termsTitle: "Условия использования | Compress",
     termsDescription: "Прочтите условия использования бесплатного браузерного инструмента сжатия.",
   },
   hero: {
@@ -979,13 +979,13 @@ const ru: Dictionary = {
 const ur: Dictionary = {
   ...en,
   meta: {
-    homeTitle: "نجی امیج کمپریسر | secco.tech",
+    homeTitle: "Compress | secco.tech",
     homeDescription:
       "اپنے براؤزر میں مقامی طور پر تصاویر کمپریس کریں۔ کوئی اپلوڈ نہیں، اکاؤنٹ نہیں، ادائیگی نہیں، حد نہیں۔",
-    privacyTitle: "رازداری کی پالیسی | نجی امیج کمپریسر",
+    privacyTitle: "رازداری کی پالیسی | Compress",
     privacyDescription:
       "جانیں کہ نجی براؤزر بیسڈ امیج کمپریسر سرور اپلوڈ کے بغیر آپ کی فائلیں مقامی طور پر کیسے سنبھالتا ہے۔",
-    termsTitle: "استعمال کی شرائط | نجی امیج کمپریسر",
+    termsTitle: "استعمال کی شرائط | Compress",
     termsDescription: "مفت براؤزر بیسڈ امیج کمپریشن ٹول استعمال کرنے کی شرائط پڑھیں۔",
   },
   hero: {
@@ -1075,13 +1075,13 @@ const ur: Dictionary = {
 const id: Dictionary = {
   ...en,
   meta: {
-    homeTitle: "Pengompres Gambar Pribadi | secco.tech",
+    homeTitle: "Compress | secco.tech",
     homeDescription:
       "Kompres gambar secara lokal di peramban Anda. Tanpa unggah, tanpa akun, tanpa biaya, tanpa batas.",
-    privacyTitle: "Kebijakan Privasi | Pengompres Gambar Pribadi",
+    privacyTitle: "Kebijakan Privasi | Compress",
     privacyDescription:
       "Pelajari bagaimana pengompres gambar berbasis peramban menangani file Anda secara lokal tanpa diunggah.",
-    termsTitle: "Ketentuan Penggunaan | Pengompres Gambar Pribadi",
+    termsTitle: "Ketentuan Penggunaan | Compress",
     termsDescription: "Baca ketentuan penggunaan alat kompresi gambar gratis berbasis peramban.",
   },
   hero: {
@@ -1170,13 +1170,13 @@ const id: Dictionary = {
 const de: Dictionary = {
   ...en,
   meta: {
-    homeTitle: "Privater Bildkompressor | secco.tech",
+    homeTitle: "Compress | secco.tech",
     homeDescription:
       "Komprimiere Bilder lokal in deinem Browser. Kein Upload, kein Konto, keine Zahlung, keine Limits.",
-    privacyTitle: "Datenschutzerklärung | Privater Bildkompressor",
+    privacyTitle: "Datenschutzerklärung | Compress",
     privacyDescription:
       "Erfahre, wie der private browserbasierte Bildkompressor deine Dateien lokal verarbeitet — ohne Upload.",
-    termsTitle: "Nutzungsbedingungen | Privater Bildkompressor",
+    termsTitle: "Nutzungsbedingungen | Compress",
     termsDescription:
       "Lies die Bedingungen für die Nutzung des kostenlosen browserbasierten Bildkompressors.",
   },
@@ -1268,13 +1268,13 @@ const de: Dictionary = {
 const ja: Dictionary = {
   ...en,
   meta: {
-    homeTitle: "プライベート画像圧縮ツール | secco.tech",
+    homeTitle: "Compress | secco.tech",
     homeDescription:
       "ブラウザ内でローカルに画像を圧縮します。アップロード不要、アカウント不要、料金不要、制限なし。",
-    privacyTitle: "プライバシーポリシー | プライベート画像圧縮ツール",
+    privacyTitle: "プライバシーポリシー | Compress",
     privacyDescription:
       "ブラウザベースの画像圧縮ツールがサーバーへアップロードせずにファイルをどう扱うかをご紹介します。",
-    termsTitle: "利用規約 | プライベート画像圧縮ツール",
+    termsTitle: "利用規約 | Compress",
     termsDescription: "無料のブラウザベース画像圧縮ツールの利用規約をお読みください。",
   },
   hero: {
@@ -1363,13 +1363,13 @@ const ja: Dictionary = {
 const sw: Dictionary = {
   ...en,
   meta: {
-    homeTitle: "Mbano wa Picha wa Faragha | secco.tech",
+    homeTitle: "Compress | secco.tech",
     homeDescription:
       "Bana picha kienyeji katika kivinjari chako. Bila kupakia, bila akaunti, bila malipo, bila vikomo.",
-    privacyTitle: "Sera ya Faragha | Mbano wa Picha wa Faragha",
+    privacyTitle: "Sera ya Faragha | Compress",
     privacyDescription:
       "Jifunze jinsi mbano wa picha wa faragha unaotumika kivinjarini unavyoshughulikia faili zako kienyeji bila kupakia kwenye seva.",
-    termsTitle: "Masharti ya Matumizi | Mbano wa Picha wa Faragha",
+    termsTitle: "Masharti ya Matumizi | Compress",
     termsDescription: "Soma masharti ya kutumia chombo cha bure cha kubana picha kinachofanya kazi kivinjarini.",
   },
   hero: {
@@ -1459,13 +1459,13 @@ const sw: Dictionary = {
 const tr: Dictionary = {
   ...en,
   meta: {
-    homeTitle: "Özel Görsel Sıkıştırıcı | secco.tech",
+    homeTitle: "Compress | secco.tech",
     homeDescription:
       "Görselleri tarayıcınızda yerel olarak sıkıştırın. Yükleme yok, hesap yok, ödeme yok, sınır yok.",
-    privacyTitle: "Gizlilik Politikası | Özel Görsel Sıkıştırıcı",
+    privacyTitle: "Gizlilik Politikası | Compress",
     privacyDescription:
       "Tarayıcı tabanlı özel sıkıştırıcının dosyalarınızı sunucuya yüklemeden nasıl yerel olarak işlediğini öğrenin.",
-    termsTitle: "Kullanım Şartları | Özel Görsel Sıkıştırıcı",
+    termsTitle: "Kullanım Şartları | Compress",
     termsDescription: "Ücretsiz tarayıcı tabanlı görsel sıkıştırma aracının kullanım şartlarını okuyun.",
   },
   hero: {
@@ -1555,13 +1555,13 @@ const tr: Dictionary = {
 const vi: Dictionary = {
   ...en,
   meta: {
-    homeTitle: "Trình nén ảnh riêng tư | secco.tech",
+    homeTitle: "Compress | secco.tech",
     homeDescription:
       "Nén ảnh ngay trong trình duyệt của bạn. Không tải lên, không tài khoản, không thanh toán, không giới hạn.",
-    privacyTitle: "Chính sách bảo mật | Trình nén ảnh riêng tư",
+    privacyTitle: "Chính sách bảo mật | Compress",
     privacyDescription:
       "Tìm hiểu cách trình nén ảnh riêng tư xử lý tệp tại chỗ trong trình duyệt mà không cần tải lên máy chủ.",
-    termsTitle: "Điều khoản sử dụng | Trình nén ảnh riêng tư",
+    termsTitle: "Điều khoản sử dụng | Compress",
     termsDescription: "Đọc các điều khoản khi sử dụng công cụ nén ảnh miễn phí chạy trong trình duyệt.",
   },
   hero: {

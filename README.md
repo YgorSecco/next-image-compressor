@@ -1,4 +1,4 @@
-# image-compressor
+# Compress
 
 Private, browser-only image compressor for secco.tech. No server uploads, no accounts, no limits.
 

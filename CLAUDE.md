@@ -1,4 +1,4 @@
-# image-compressor — Claude conventions
+# Compress — Claude conventions
 
 This project is a sibling of `/home/ysecco/projects/secco/resume/` and `/home/ysecco/projects/secco/next-investor-calculator-app/`. It shares the secco.tech design system and deploys to AWS Amplify via static export.
 
