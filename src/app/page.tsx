@@ -3,7 +3,6 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { AdBanner } from "@/components/ads/AdBanner";
 import { ImageCompressor } from "@/components/compressor/ImageCompressor";
 import { PrivacySecuritySection } from "@/components/sections/PrivacySecuritySection";
-import { FreeUnlimitedSection } from "@/components/sections/FreeUnlimitedSection";
 
 export default function HomePage() {
   return (
@@ -13,7 +12,6 @@ export default function HomePage() {
       <ImageCompressor />
       <AdBanner slot="mid-home" />
       <PrivacySecuritySection />
-      <FreeUnlimitedSection />
     </PageShell>
   );
 }

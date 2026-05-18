@@ -32,7 +32,9 @@ export function FreeUnlimitedSection() {
             </li>
           ))}
         </ul> */}
-        <p className="text-xs text-text-muted">{freeSection.disclaimer}</p>
+        <div className="inline-flex max-w-2xl items-start rounded-2xl border border-border bg-surface-elevated px-4 py-3">
+          <p className="text-xs text-text-muted">{freeSection.disclaimer}</p>
+        </div>
       </div>
     </section>
   );
