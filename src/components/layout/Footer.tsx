@@ -5,10 +5,7 @@ import { Github, Linkedin } from "lucide-react";
 import { useDictionary } from "@/components/providers/LanguageProvider";
 import { LanguageSelector } from "./LanguageSelector";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
-
-const SITE_URL = "https://secco.tech";
-const GITHUB_URL = "https://github.com/ygorsecco/image-compressor";
-const LINKEDIN_URL = "https://www.linkedin.com/in/ygorsecco";
+import { GITHUB_URL, LINKEDIN_URL, SITE_URL } from "@/lib/constants";
 
 export function Footer() {
   const dict = useDictionary();
@@ -64,6 +61,12 @@ export function Footer() {
               className="self-start text-text-muted hover:text-accent transition-colors"
             >
               {dict.footer.terms}
+            </Link>
+            <Link
+              href="/how-it-works"
+              className="self-start text-text-muted hover:text-accent transition-colors"
+            >
+              {dict.footer.howItWorks}
             </Link>
           </nav>
 

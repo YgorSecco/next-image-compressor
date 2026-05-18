@@ -86,6 +86,9 @@ const en: Dictionary = {
     termsTitle: "Terms of Use | Compress",
     termsDescription:
       "Read the terms for using the free browser-based image compression tool.",
+    howItWorksTitle: "How it works | Compress",
+    howItWorksDescription:
+      "Learn how Compress runs entirely in your browser — no upload, no server, just open-source codecs in a Web Worker.",
   },
   hero: {
     eyebrow: "Browser-only image compressor",
@@ -189,11 +192,56 @@ const en: Dictionary = {
     siteLinkLabel: "Visit secco.tech",
     privacy: "Privacy",
     terms: "Terms",
+    howItWorks: "How it works",
     github: "GitHub",
     linkedin: "LinkedIn",
     languageLabel: "Language",
   },
   legal: EN_LEGAL,
+  howItWorks: {
+    eyebrow: "How it works",
+    heading: "How it works",
+    intro:
+      "Compress runs entirely in your browser. There's no upload, no server, and no account. Your images stay on your device.",
+    simpleTitle: "The simple version",
+    simpleBody: [
+      "When you drop an image into Compress, your browser opens it directly. It never travels across the internet, and nothing is sent to our servers.",
+      "We then re-save the image using a tighter recipe — the kind of careful repacking that makes a file much smaller without making it look obviously worse. You pick the quality and the output format, and your browser does the rest. When it's done, you download the smaller file straight from your own device.",
+    ],
+    technicalTitle: "Under the hood",
+    technicalIntro:
+      "Compression runs on a set of open-source codecs ported from the Squoosh project to WebAssembly. They ship in the jSquash family of packages:",
+    codecs: [
+      {
+        name: "@jsquash/jpeg",
+        description:
+          "Wraps MozJPEG, Mozilla's tuned JPEG encoder. Lossy. The quality slider maps directly to MozJPEG's 1–100 scale; 75 is a good default for photographs.",
+      },
+      {
+        name: "@jsquash/png",
+        description:
+          "Wraps oxipng, a Rust-based lossless optimizer. PNG output is rewritten with the smallest matching deflate stream. The quality slider does not apply here — PNG is always lossless.",
+      },
+      {
+        name: "@jsquash/webp",
+        description:
+          "Wraps Google's libwebp encoder. Lossy. Produces files around 25% smaller than equivalent-quality JPEG for most photos.",
+      },
+      {
+        name: "@jsquash/avif",
+        description:
+          "Wraps libavif from the Alliance for Open Media. AV1 still encoder, producing the smallest files of the four formats. Slowest to encode — marked 'experimental' in the UI for that reason.",
+      },
+    ],
+    technicalAfter: [
+      "Each codec is a WebAssembly module — compiled code running at near-native speed inside your browser. We load all four inside a dedicated Web Worker, so the encoding work happens off the main thread. That's why the page stays responsive when you compress a batch of large photos.",
+      "Nothing leaves the worker except the compressed bytes, which are wrapped into a Blob and offered to you as a download. No network request carries your image data at any point in this flow.",
+    ],
+    openSourceTitle: "Open source",
+    openSourceBody:
+      "Compress is open source. The worker, the codec adapter, the dictionary of 16 languages, and the privacy-first UI all live in one repository:",
+    viewOnGitHub: "View on GitHub",
+  },
   theme: {
     toggleLight: "Switch to light theme",
     toggleDark: "Switch to dark theme",
@@ -210,6 +258,9 @@ const zh: Dictionary = {
     privacyDescription: "了解这款私密浏览器图片压缩器如何在本地处理文件,无需上传到服务器。",
     termsTitle: "使用条款 | Compress",
     termsDescription: "阅读这款免费浏览器图片压缩工具的使用条款。",
+    howItWorksTitle: "工作原理 | Compress",
+    howItWorksDescription:
+      "了解 Compress 如何完全在你的浏览器中运行——无上传、无服务器,仅使用 Web Worker 中的开源编解码器。",
   },
   hero: {
     eyebrow: "纯浏览器图片压缩器",
@@ -284,11 +335,56 @@ const zh: Dictionary = {
     siteLinkLabel: "访问 secco.tech",
     privacy: "隐私",
     terms: "条款",
+    howItWorks: "工作原理",
     github: "GitHub",
     linkedin: "LinkedIn",
     languageLabel: "语言",
   },
   legal: EN_LEGAL, // TODO: translate legal copy for zh
+  howItWorks: {
+    eyebrow: "工作原理",
+    heading: "工作原理",
+    intro:
+      "Compress 完全在你的浏览器中运行。无需上传,无需服务器,无需账户。你的图片始终保留在你的设备上。",
+    simpleTitle: "通俗解释",
+    simpleBody: [
+      "当你把图片拖入 Compress 时,你的浏览器会直接打开它。图片不会经过互联网,也不会发送到我们的任何服务器。",
+      "我们随后会用更紧凑的方式重新保存图片——这种细致的重新打包能让文件大幅缩小,而看上去几乎没有区别。你选择质量和输出格式,其余交给你的浏览器。完成后,你可以直接从自己的设备上下载这个更小的文件。",
+    ],
+    technicalTitle: "技术细节",
+    technicalIntro:
+      "压缩过程依赖一组从 Squoosh 项目移植到 WebAssembly 的开源编解码器,它们以 jSquash 系列包的形式提供:",
+    codecs: [
+      {
+        name: "@jsquash/jpeg",
+        description:
+          "封装了 Mozilla 调优后的 JPEG 编码器 MozJPEG。有损压缩。质量滑块直接对应 MozJPEG 的 1–100 范围;75 是照片的常用默认值。",
+      },
+      {
+        name: "@jsquash/png",
+        description:
+          "封装了基于 Rust 的无损优化器 oxipng。PNG 输出会用最小化的 deflate 数据流重写。质量滑块对 PNG 无效——PNG 始终是无损的。",
+      },
+      {
+        name: "@jsquash/webp",
+        description:
+          "封装了 Google 的 libwebp 编码器。有损压缩。对大多数照片,生成的文件比同等质量的 JPEG 小约 25%。",
+      },
+      {
+        name: "@jsquash/avif",
+        description:
+          "封装了开放媒体联盟(AOMedia)的 libavif。AV1 静态图像编码器,在四种格式中产生的文件最小。编码最慢——因此在界面中标记为「实验性」。",
+      },
+    ],
+    technicalAfter: [
+      "每个编解码器都是一个 WebAssembly 模块——以接近原生速度在浏览器中运行的编译代码。我们把这四个模块都装载在一个专用的 Web Worker 中,因此编码工作不会占用主线程。这就是为什么在批量压缩大量照片时页面仍然流畅的原因。",
+      "除了压缩后的字节,Worker 不会向外发送任何东西;这些字节会被包装为 Blob,以下载文件的形式提供给你。在整个流程中,不会有任何网络请求携带你的图片数据。",
+    ],
+    openSourceTitle: "开源",
+    openSourceBody:
+      "Compress 是开源的。Worker、编解码器适配层、16 种语言的字典以及以隐私为先的界面,全部位于同一个仓库:",
+    viewOnGitHub: "在 GitHub 上查看",
+  },
   theme: { toggleLight: "切换到浅色主题", toggleDark: "切换到深色主题" },
 };
 
@@ -304,6 +400,9 @@ const hi: Dictionary = {
       "जानें कि यह निजी ब्राउज़र-आधारित इमेज कंप्रेसर बिना सर्वर अपलोड के फ़ाइलें कैसे संभालता है।",
     termsTitle: "उपयोग की शर्तें | Compress",
     termsDescription: "मुफ़्त ब्राउज़र-आधारित इमेज कंप्रेशन टूल की शर्तें पढ़ें।",
+    howItWorksTitle: "यह कैसे काम करता है | Compress",
+    howItWorksDescription:
+      "जानें कि Compress आपके ब्राउज़र में पूरी तरह से कैसे चलता है — कोई अपलोड नहीं, कोई सर्वर नहीं, बस Web Worker में ओपन-सोर्स कोडेक्स।",
   },
   hero: {
     eyebrow: "केवल ब्राउज़र इमेज कंप्रेसर",
@@ -381,11 +480,56 @@ const hi: Dictionary = {
     siteLinkLabel: "secco.tech पर जाएँ",
     privacy: "गोपनीयता",
     terms: "शर्तें",
+    howItWorks: "यह कैसे काम करता है",
     github: "GitHub",
     linkedin: "LinkedIn",
     languageLabel: "भाषा",
   },
   legal: EN_LEGAL, // TODO: translate legal copy for hi
+  howItWorks: {
+    eyebrow: "यह कैसे काम करता है",
+    heading: "यह कैसे काम करता है",
+    intro:
+      "Compress पूरी तरह से आपके ब्राउज़र में चलता है। कोई अपलोड नहीं, कोई सर्वर नहीं, और कोई खाता नहीं। आपकी इमेज आपके डिवाइस पर ही रहती हैं।",
+    simpleTitle: "सरल भाषा में",
+    simpleBody: [
+      "जब आप Compress में एक इमेज छोड़ते हैं, तो आपका ब्राउज़र उसे सीधे खोलता है। वह कभी इंटरनेट पर नहीं जाती, और हमारे सर्वर पर कुछ भी नहीं भेजा जाता।",
+      "इसके बाद हम इमेज को और कसी हुई विधि से दोबारा सहेजते हैं — एक सावधान री-पैकिंग जो फ़ाइल को बहुत छोटा कर देती है, और देखने में बहुत फ़र्क नहीं पड़ता। आप गुणवत्ता और आउटपुट फ़ॉर्मेट चुनते हैं, बाक़ी काम ब्राउज़र करता है। पूरा होने पर आप छोटी फ़ाइल को अपने डिवाइस से सीधे डाउनलोड कर लेते हैं।",
+    ],
+    technicalTitle: "अंदर क्या होता है",
+    technicalIntro:
+      "कंप्रेशन कुछ ओपन-सोर्स कोडेक्स पर चलता है, जो Squoosh प्रोजेक्ट से WebAssembly पर पोर्ट किए गए हैं। ये jSquash पैकेज परिवार के रूप में उपलब्ध हैं:",
+    codecs: [
+      {
+        name: "@jsquash/jpeg",
+        description:
+          "Mozilla के ट्यून किए गए JPEG एनकोडर MozJPEG को रैप करता है। हानि-सहित (lossy)। क्वालिटी स्लाइडर सीधे MozJPEG के 1–100 स्केल से मेल खाता है; 75 तस्वीरों के लिए अच्छा डिफ़ॉल्ट है।",
+      },
+      {
+        name: "@jsquash/png",
+        description:
+          "Rust-आधारित लॉसलेस ऑप्टिमाइज़र oxipng को रैप करता है। PNG आउटपुट को सबसे छोटे संगत deflate स्ट्रीम के साथ दोबारा लिखा जाता है। यहाँ क्वालिटी स्लाइडर लागू नहीं होता — PNG हमेशा लॉसलेस होता है।",
+      },
+      {
+        name: "@jsquash/webp",
+        description:
+          "Google के libwebp एनकोडर को रैप करता है। हानि-सहित। अधिकांश तस्वीरों के लिए, समान गुणवत्ता वाले JPEG से लगभग 25% छोटी फ़ाइलें बनाता है।",
+      },
+      {
+        name: "@jsquash/avif",
+        description:
+          "Alliance for Open Media के libavif को रैप करता है। AV1 स्टिल एनकोडर, चारों फ़ॉर्मेट में सबसे छोटी फ़ाइलें बनाता है। एनकोडिंग में सबसे धीमा — इसी वजह से UI में “प्रायोगिक” लेबल लगा है।",
+      },
+    ],
+    technicalAfter: [
+      "प्रत्येक कोडेक एक WebAssembly मॉड्यूल है — आपके ब्राउज़र के अंदर लगभग नेटिव गति से चलने वाला कंपाइल्ड कोड। हम चारों को एक डेडिकेटेड Web Worker में लोड करते हैं, ताकि एनकोडिंग का काम मुख्य थ्रेड से बाहर हो। इसी वजह से बड़े फ़ोटो के बैच को कंप्रेस करते समय भी पेज प्रतिक्रियाशील बना रहता है।",
+      "Worker से कंप्रेस्ड बाइट्स के अलावा कुछ नहीं निकलता; वे एक Blob में लपेटे जाते हैं और आपको डाउनलोड के रूप में पेश किए जाते हैं। इस प्रवाह में किसी भी समय कोई नेटवर्क अनुरोध आपकी इमेज डेटा नहीं ले जाता।",
+    ],
+    openSourceTitle: "ओपन सोर्स",
+    openSourceBody:
+      "Compress ओपन सोर्स है। Worker, कोडेक एडाप्टर, 16 भाषाओं की डिक्शनरी और गोपनीयता-प्रथम UI — सब कुछ एक ही रिपॉज़िटरी में है:",
+    viewOnGitHub: "GitHub पर देखें",
+  },
   theme: { toggleLight: "लाइट थीम पर स्विच करें", toggleDark: "डार्क थीम पर स्विच करें" },
 };
 
@@ -402,6 +546,9 @@ const es: Dictionary = {
     termsTitle: "Términos de uso | Compress",
     termsDescription:
       "Lee los términos para usar la herramienta gratuita de compresión de imágenes basada en el navegador.",
+    howItWorksTitle: "Cómo funciona | Compress",
+    howItWorksDescription:
+      "Descubre cómo Compress se ejecuta enteramente en tu navegador: sin subida, sin servidor, solo códecs de código abierto en un Web Worker.",
   },
   hero: {
     eyebrow: "Compresor de imágenes solo en el navegador",
@@ -481,11 +628,56 @@ const es: Dictionary = {
     siteLinkLabel: "Visitar secco.tech",
     privacy: "Privacidad",
     terms: "Términos",
+    howItWorks: "Cómo funciona",
     github: "GitHub",
     linkedin: "LinkedIn",
     languageLabel: "Idioma",
   },
   legal: EN_LEGAL, // TODO: translate legal copy for es
+  howItWorks: {
+    eyebrow: "Cómo funciona",
+    heading: "Cómo funciona",
+    intro:
+      "Compress se ejecuta enteramente en tu navegador. Sin subida, sin servidor y sin cuenta. Tus imágenes se quedan en tu dispositivo.",
+    simpleTitle: "La versión sencilla",
+    simpleBody: [
+      "Cuando sueltas una imagen en Compress, tu navegador la abre directamente. Nunca viaja por internet ni se envía a nuestros servidores.",
+      "Después volvemos a guardar la imagen con una receta más ajustada — un reempaquetado cuidadoso que hace el archivo mucho más pequeño sin que se note la diferencia. Tú eliges la calidad y el formato de salida, y el navegador hace el resto. Cuando termina, descargas el archivo más pequeño directamente desde tu propio dispositivo.",
+    ],
+    technicalTitle: "Bajo el capó",
+    technicalIntro:
+      "La compresión se apoya en un conjunto de códecs de código abierto portados desde el proyecto Squoosh a WebAssembly. Se distribuyen como la familia de paquetes jSquash:",
+    codecs: [
+      {
+        name: "@jsquash/jpeg",
+        description:
+          "Envuelve MozJPEG, el codificador JPEG afinado por Mozilla. Con pérdida. El control de calidad se asigna directamente a la escala 1–100 de MozJPEG; 75 es un buen valor por defecto para fotografías.",
+      },
+      {
+        name: "@jsquash/png",
+        description:
+          "Envuelve oxipng, un optimizador sin pérdida escrito en Rust. La salida PNG se reescribe con el flujo deflate más pequeño compatible. El control de calidad no aplica aquí — PNG siempre es sin pérdida.",
+      },
+      {
+        name: "@jsquash/webp",
+        description:
+          "Envuelve el codificador libwebp de Google. Con pérdida. Produce archivos alrededor de un 25 % más pequeños que un JPEG de calidad equivalente para la mayoría de las fotos.",
+      },
+      {
+        name: "@jsquash/avif",
+        description:
+          "Envuelve libavif, de la Alliance for Open Media. Codificador AV1 de imagen fija, produce los archivos más pequeños de los cuatro formatos. Es el más lento codificando — por eso aparece marcado como «experimental» en la interfaz.",
+      },
+    ],
+    technicalAfter: [
+      "Cada códec es un módulo WebAssembly — código compilado que se ejecuta a velocidad casi nativa dentro de tu navegador. Cargamos los cuatro dentro de un Web Worker dedicado, así el trabajo de codificación ocurre fuera del hilo principal. Por eso la página sigue ágil cuando comprimes un lote de fotos grandes.",
+      "Del worker no sale nada salvo los bytes comprimidos, que se envuelven en un Blob y se te ofrecen como descarga. En ningún momento de este flujo hay una petición de red que lleve tus imágenes.",
+    ],
+    openSourceTitle: "Código abierto",
+    openSourceBody:
+      "Compress es código abierto. El worker, el adaptador de códecs, el diccionario de 16 idiomas y la interfaz centrada en la privacidad están todos en un mismo repositorio:",
+    viewOnGitHub: "Ver en GitHub",
+  },
   theme: { toggleLight: "Cambiar a tema claro", toggleDark: "Cambiar a tema oscuro" },
 };
 
@@ -502,6 +694,9 @@ const fr: Dictionary = {
     termsTitle: "Conditions d'utilisation | Compress",
     termsDescription:
       "Lisez les conditions d'utilisation de l'outil gratuit de compression d'images basé sur le navigateur.",
+    howItWorksTitle: "Comment ça marche | Compress",
+    howItWorksDescription:
+      "Découvrez comment Compress fonctionne entièrement dans votre navigateur — aucun téléversement, aucun serveur, juste des codecs open source dans un Web Worker.",
   },
   hero: {
     eyebrow: "Compresseur d'images uniquement dans le navigateur",
@@ -581,11 +776,56 @@ const fr: Dictionary = {
     siteLinkLabel: "Visiter secco.tech",
     privacy: "Confidentialité",
     terms: "Conditions",
+    howItWorks: "Comment ça marche",
     github: "GitHub",
     linkedin: "LinkedIn",
     languageLabel: "Langue",
   },
   legal: EN_LEGAL, // TODO: translate legal copy for fr
+  howItWorks: {
+    eyebrow: "Comment ça marche",
+    heading: "Comment ça marche",
+    intro:
+      "Compress fonctionne entièrement dans votre navigateur. Aucun téléversement, aucun serveur, aucun compte. Vos images restent sur votre appareil.",
+    simpleTitle: "Version simple",
+    simpleBody: [
+      "Quand vous déposez une image dans Compress, votre navigateur l'ouvre directement. Elle ne voyage jamais sur internet et rien n'est envoyé à nos serveurs.",
+      "Nous réenregistrons ensuite l'image avec une recette plus serrée — un ré-emballage soigneux qui rend le fichier beaucoup plus petit sans le rendre visiblement moins beau. Vous choisissez la qualité et le format de sortie ; le navigateur fait le reste. Quand c'est terminé, vous téléchargez le fichier réduit directement depuis votre propre appareil.",
+    ],
+    technicalTitle: "Sous le capot",
+    technicalIntro:
+      "La compression s'appuie sur un ensemble de codecs open source portés du projet Squoosh vers WebAssembly. Ils sont fournis sous la forme de la famille de paquets jSquash :",
+    codecs: [
+      {
+        name: "@jsquash/jpeg",
+        description:
+          "Encapsule MozJPEG, l'encodeur JPEG affiné par Mozilla. Avec perte. Le curseur de qualité correspond directement à l'échelle 1–100 de MozJPEG ; 75 est une bonne valeur par défaut pour les photos.",
+      },
+      {
+        name: "@jsquash/png",
+        description:
+          "Encapsule oxipng, un optimiseur sans perte écrit en Rust. La sortie PNG est réécrite avec le plus petit flux deflate compatible. Le curseur de qualité ne s'applique pas ici — le PNG est toujours sans perte.",
+      },
+      {
+        name: "@jsquash/webp",
+        description:
+          "Encapsule l'encodeur libwebp de Google. Avec perte. Produit des fichiers environ 25 % plus petits qu'un JPEG de qualité équivalente pour la plupart des photos.",
+      },
+      {
+        name: "@jsquash/avif",
+        description:
+          "Encapsule libavif de l'Alliance for Open Media. Encodeur AV1 d'images fixes, produit les fichiers les plus petits des quatre formats. Le plus lent à l'encodage — marqué « expérimental » dans l'interface pour cette raison.",
+      },
+    ],
+    technicalAfter: [
+      "Chaque codec est un module WebAssembly — du code compilé qui tourne à une vitesse quasi native dans votre navigateur. Nous chargeons les quatre dans un Web Worker dédié, afin que le travail d'encodage se fasse hors du thread principal. C'est pour cela que la page reste réactive même quand vous compressez un lot de grandes photos.",
+      "Rien ne sort du worker hormis les octets compressés, enveloppés dans un Blob et proposés au téléchargement. Aucune requête réseau ne transporte vos images à aucun moment de ce flux.",
+    ],
+    openSourceTitle: "Open source",
+    openSourceBody:
+      "Compress est open source. Le worker, l'adaptateur de codecs, le dictionnaire des 16 langues et l'interface centrée sur la vie privée vivent tous dans un même dépôt :",
+    viewOnGitHub: "Voir sur GitHub",
+  },
   theme: { toggleLight: "Passer au thème clair", toggleDark: "Passer au thème sombre" },
 };
 
@@ -601,6 +841,9 @@ const ar: Dictionary = {
       "تعرّف على كيفية تعامل ضاغط الصور الخاص المعتمد على المتصفح مع ملفاتك محليًا دون رفعها.",
     termsTitle: "شروط الاستخدام | Compress",
     termsDescription: "اقرأ شروط استخدام أداة ضغط الصور المجانية المعتمدة على المتصفح.",
+    howItWorksTitle: "كيف يعمل | Compress",
+    howItWorksDescription:
+      "تعرّف على كيفية عمل Compress بالكامل داخل متصفحك — بدون رفع، بدون خادم، فقط ترميزات مفتوحة المصدر داخل Web Worker.",
   },
   hero: {
     eyebrow: "ضاغط صور يعمل بالمتصفح فقط",
@@ -677,11 +920,56 @@ const ar: Dictionary = {
     siteLinkLabel: "زيارة secco.tech",
     privacy: "الخصوصية",
     terms: "الشروط",
+    howItWorks: "كيف يعمل",
     github: "GitHub",
     linkedin: "LinkedIn",
     languageLabel: "اللغة",
   },
   legal: EN_LEGAL, // TODO: translate legal copy for ar
+  howItWorks: {
+    eyebrow: "كيف يعمل",
+    heading: "كيف يعمل",
+    intro:
+      "يعمل Compress بالكامل داخل متصفحك. لا رفع، لا خادم، ولا حساب. صورك تبقى على جهازك.",
+    simpleTitle: "الشرح المبسّط",
+    simpleBody: [
+      "عندما تُسقط صورة في Compress، يفتحها متصفحك مباشرة. لا تنتقل عبر الإنترنت ولا يُرسَل منها شيء إلى خوادمنا.",
+      "ثم نُعيد حفظ الصورة بأسلوب أكثر إحكامًا — إعادة تعبئة دقيقة تجعل الملف أصغر بكثير دون أن يبدو الفرق ملحوظًا. أنت تختار الجودة وصيغة الإخراج، والمتصفح يقوم بالباقي. عند الانتهاء، تنزّل الملف الأصغر مباشرة من جهازك.",
+    ],
+    technicalTitle: "خلف الكواليس",
+    technicalIntro:
+      "يعتمد الضغط على مجموعة من ترميزات مفتوحة المصدر، نُقلت من مشروع Squoosh إلى WebAssembly، وتُشحن ضمن عائلة حزم jSquash:",
+    codecs: [
+      {
+        name: "@jsquash/jpeg",
+        description:
+          "يغلّف MozJPEG، ترميز JPEG الذي ضبطته Mozilla. مع فقدان. شريط الجودة يقابل مباشرة سلّم 1–100 لـ MozJPEG؛ والقيمة 75 خيار افتراضي جيد للصور.",
+      },
+      {
+        name: "@jsquash/png",
+        description:
+          "يغلّف oxipng، وهو مُحسِّن بدون فقدان مكتوب بلغة Rust. تُعاد كتابة مخرجات PNG بأصغر تدفق deflate متوافق. شريط الجودة لا ينطبق هنا — صيغة PNG دائمًا بدون فقدان.",
+      },
+      {
+        name: "@jsquash/webp",
+        description:
+          "يغلّف ترميز libwebp من Google. مع فقدان. يُنتج ملفات أصغر بحوالي 25٪ من JPEG بجودة مماثلة في معظم الصور.",
+      },
+      {
+        name: "@jsquash/avif",
+        description:
+          "يغلّف libavif من تحالف الإعلام المفتوح. ترميز ثابت بصيغة AV1، يُنتج أصغر الملفات من بين الصيغ الأربع. الأبطأ في الترميز — ولذلك يُعرض في الواجهة بوسم «تجريبي».",
+      },
+    ],
+    technicalAfter: [
+      "كل ترميز هو وحدة WebAssembly — شيفرة مُجمَّعة تعمل بسرعة قريبة من الأصل داخل متصفحك. نُحمّل الأربعة داخل Web Worker مخصّص، حتى تتم عملية الترميز خارج المسار الرئيسي. لهذا السبب تبقى الصفحة مستجيبة عند ضغط دفعة كبيرة من الصور.",
+      "لا يخرج من العامل (Worker) شيء سوى البايتات المضغوطة، التي تُغلَّف في Blob وتُقدَّم لك كملف للتحميل. لا يحمل أي طلب شبكي بياناتِ صورك في أي مرحلة من هذا المسار.",
+    ],
+    openSourceTitle: "مفتوح المصدر",
+    openSourceBody:
+      "Compress مفتوح المصدر. العامل، ومحوّل الترميزات، وقاموس اللغات الستّ عشرة، والواجهة المُصمَّمة على مبدأ الخصوصية أولًا — كلها تعيش في مستودع واحد:",
+    viewOnGitHub: "اطّلع على GitHub",
+  },
   theme: { toggleLight: "التبديل إلى السمة الفاتحة", toggleDark: "التبديل إلى السمة الداكنة" },
 };
 
@@ -697,6 +985,9 @@ const bn: Dictionary = {
       "জানুন কীভাবে এই ব্যক্তিগত ব্রাউজার-ভিত্তিক ইমেজ কম্প্রেসর সার্ভারে আপলোড ছাড়াই ফাইল হ্যান্ডল করে।",
     termsTitle: "ব্যবহারের শর্তাবলী | Compress",
     termsDescription: "ফ্রি ব্রাউজার-ভিত্তিক ইমেজ কম্প্রেশন টুল ব্যবহারের শর্তাবলী পড়ুন।",
+    howItWorksTitle: "এটি কীভাবে কাজ করে | Compress",
+    howItWorksDescription:
+      "জানুন কীভাবে Compress পুরোপুরি আপনার ব্রাউজারে চলে — কোনো আপলোড নেই, কোনো সার্ভার নেই, শুধু Web Worker-এ ওপেন-সোর্স কোডেক।",
   },
   hero: {
     eyebrow: "শুধু ব্রাউজারের ইমেজ কম্প্রেসর",
@@ -773,11 +1064,56 @@ const bn: Dictionary = {
     siteLinkLabel: "secco.tech-এ যান",
     privacy: "গোপনীয়তা",
     terms: "শর্তাবলী",
+    howItWorks: "এটি কীভাবে কাজ করে",
     github: "GitHub",
     linkedin: "LinkedIn",
     languageLabel: "ভাষা",
   },
   legal: EN_LEGAL, // TODO: translate legal copy for bn
+  howItWorks: {
+    eyebrow: "এটি কীভাবে কাজ করে",
+    heading: "এটি কীভাবে কাজ করে",
+    intro:
+      "Compress পুরোপুরি আপনার ব্রাউজারে চলে। কোনো আপলোড নেই, কোনো সার্ভার নেই, কোনো অ্যাকাউন্ট নেই। আপনার ছবি আপনার ডিভাইসেই থাকে।",
+    simpleTitle: "সহজ ভাষায়",
+    simpleBody: [
+      "যখন আপনি Compress-এ একটি ছবি ড্রপ করেন, আপনার ব্রাউজার সরাসরি সেটি খোলে। ছবি ইন্টারনেটে কখনোই যায় না, এবং আমাদের সার্ভারে কিছু পাঠানো হয় না।",
+      "এরপর আমরা ছবিটিকে আরও সংহত উপায়ে আবার সেভ করি — সাবধানি রি-প্যাকিং, যা ফাইলকে অনেক ছোট করে তোলে, কিন্তু চোখে স্পষ্ট পার্থক্য করে না। আপনি কোয়ালিটি ও আউটপুট ফরম্যাট বেছে নেন, বাকিটা ব্রাউজার করে। শেষ হলে, ছোট ফাইলটি আপনি সরাসরি নিজের ডিভাইস থেকে ডাউনলোড করেন।",
+    ],
+    technicalTitle: "ভেতরের কথা",
+    technicalIntro:
+      "কম্প্রেশন কয়েকটি ওপেন-সোর্স কোডেকের ওপর চলে, যেগুলো Squoosh প্রকল্প থেকে WebAssembly-এ পোর্ট করা হয়েছে। এগুলো jSquash প্যাকেজ পরিবারের আকারে আসে:",
+    codecs: [
+      {
+        name: "@jsquash/jpeg",
+        description:
+          "Mozilla-এর টিউন করা JPEG এনকোডার MozJPEG-কে র‍্যাপ করে। লসি। কোয়ালিটি স্লাইডার সরাসরি MozJPEG-এর 1–100 স্কেলে ম্যাপ করে; ছবির জন্য 75 একটি ভালো ডিফল্ট।",
+      },
+      {
+        name: "@jsquash/png",
+        description:
+          "Rust-ভিত্তিক লসলেস অপ্টিমাইজার oxipng-কে র‍্যাপ করে। PNG আউটপুট ক্ষুদ্রতম মিলযুক্ত deflate স্ট্রিম দিয়ে আবার লেখা হয়। কোয়ালিটি স্লাইডার এখানে প্রযোজ্য নয় — PNG সর্বদা লসলেস।",
+      },
+      {
+        name: "@jsquash/webp",
+        description:
+          "Google-এর libwebp এনকোডারকে র‍্যাপ করে। লসি। বেশিরভাগ ছবির ক্ষেত্রে সমমানের JPEG-এর চেয়ে প্রায় 25% ছোট ফাইল তৈরি করে।",
+      },
+      {
+        name: "@jsquash/avif",
+        description:
+          "Alliance for Open Media-এর libavif-কে র‍্যাপ করে। AV1 স্টিল এনকোডার, চারটি ফরম্যাটের মধ্যে সবচেয়ে ছোট ফাইল তৈরি করে। এনকোড করতে সবচেয়ে ধীর — এই কারণেই UI-তে “পরীক্ষামূলক” হিসেবে চিহ্নিত।",
+      },
+    ],
+    technicalAfter: [
+      "প্রতিটি কোডেক একটি WebAssembly মডিউল — আপনার ব্রাউজারের ভিতরে প্রায় নেটিভ গতিতে চলা কম্পাইল করা কোড। আমরা চারটিকেই একটি ডেডিকেটেড Web Worker-এ লোড করি, তাই এনকোডিংয়ের কাজ মূল থ্রেডের বাইরে চলে। এজন্যই বড় ছবির ব্যাচ কম্প্রেস করার সময়ও পেজ সাড়া দিতে থাকে।",
+      "Worker থেকে শুধুই কম্প্রেস হওয়া বাইট বের হয়, যা Blob-এ মুড়ে আপনাকে ডাউনলোডের জন্য দেওয়া হয়। এই প্রবাহের কোনো পর্যায়ে কোনো নেটওয়ার্ক অনুরোধ আপনার ছবির ডেটা বহন করে না।",
+    ],
+    openSourceTitle: "ওপেন সোর্স",
+    openSourceBody:
+      "Compress ওপেন সোর্স। Worker, কোডেক অ্যাডাপ্টার, 16 ভাষার ডিকশনারি ও গোপনীয়তা-প্রথম UI — সব এক রিপোজিটরিতে:",
+    viewOnGitHub: "GitHub-এ দেখুন",
+  },
   theme: { toggleLight: "লাইট থিমে স্যুইচ করুন", toggleDark: "ডার্ক থিমে স্যুইচ করুন" },
 };
 
@@ -794,6 +1130,9 @@ const pt: Dictionary = {
     termsTitle: "Termos de uso | Compress",
     termsDescription:
       "Leia os termos para usar a ferramenta gratuita de compressão de imagens baseada no navegador.",
+    howItWorksTitle: "Como funciona | Compress",
+    howItWorksDescription:
+      "Saiba como o Compress roda inteiramente no seu navegador — sem upload, sem servidor, apenas codecs open source dentro de um Web Worker.",
   },
   hero: {
     eyebrow: "Compressor de imagens só no navegador",
@@ -872,11 +1211,56 @@ const pt: Dictionary = {
     siteLinkLabel: "Visitar secco.tech",
     privacy: "Privacidade",
     terms: "Termos",
+    howItWorks: "Como funciona",
     github: "GitHub",
     linkedin: "LinkedIn",
     languageLabel: "Idioma",
   },
   legal: EN_LEGAL, // TODO: translate legal copy for pt
+  howItWorks: {
+    eyebrow: "Como funciona",
+    heading: "Como funciona",
+    intro:
+      "O Compress roda inteiramente no seu navegador. Sem upload, sem servidor e sem conta. Suas imagens ficam no seu dispositivo.",
+    simpleTitle: "A versão simples",
+    simpleBody: [
+      "Quando você solta uma imagem no Compress, o seu navegador abre o arquivo diretamente. Ele nunca trafega pela internet, e nada é enviado para os nossos servidores.",
+      "Em seguida regravamos a imagem com uma receita mais apertada — uma re-embalagem cuidadosa que torna o arquivo bem menor sem deixar diferenças visíveis. Você escolhe a qualidade e o formato de saída; o navegador faz o resto. Quando termina, você baixa o arquivo menor direto do seu próprio dispositivo.",
+    ],
+    technicalTitle: "Por baixo dos panos",
+    technicalIntro:
+      "A compressão é feita por um conjunto de codecs open source portados do projeto Squoosh para WebAssembly. Eles chegam como a família de pacotes jSquash:",
+    codecs: [
+      {
+        name: "@jsquash/jpeg",
+        description:
+          "Envolve o MozJPEG, o encoder de JPEG ajustado pela Mozilla. Com perda. O slider de qualidade mapeia direto na escala 1–100 do MozJPEG; 75 é um bom padrão para fotos.",
+      },
+      {
+        name: "@jsquash/png",
+        description:
+          "Envolve o oxipng, um otimizador sem perda escrito em Rust. A saída PNG é reescrita com o menor fluxo deflate compatível. O slider de qualidade não se aplica aqui — PNG é sempre sem perda.",
+      },
+      {
+        name: "@jsquash/webp",
+        description:
+          "Envolve o encoder libwebp do Google. Com perda. Produz arquivos cerca de 25% menores que um JPEG de qualidade equivalente para a maioria das fotos.",
+      },
+      {
+        name: "@jsquash/avif",
+        description:
+          "Envolve o libavif da Alliance for Open Media. Encoder AV1 para imagem estática, produz os menores arquivos entre os quatro formatos. É o mais lento para codificar — por isso aparece como “experimental” na interface.",
+      },
+    ],
+    technicalAfter: [
+      "Cada codec é um módulo WebAssembly — código compilado rodando em velocidade quase nativa dentro do seu navegador. Carregamos os quatro dentro de um Web Worker dedicado, para que a codificação fique fora da thread principal. É por isso que a página continua responsiva quando você comprime um lote grande de fotos.",
+      "Do worker só saem os bytes comprimidos, que são embrulhados em um Blob e oferecidos a você como download. Nenhuma requisição de rede carrega seus dados de imagem em momento algum desse fluxo.",
+    ],
+    openSourceTitle: "Open source",
+    openSourceBody:
+      "O Compress é open source. O worker, o adaptador de codecs, o dicionário de 16 idiomas e a interface privacidade-em-primeiro-lugar vivem todos no mesmo repositório:",
+    viewOnGitHub: "Ver no GitHub",
+  },
   theme: { toggleLight: "Mudar para tema claro", toggleDark: "Mudar para tema escuro" },
 };
 
@@ -892,6 +1276,9 @@ const ru: Dictionary = {
       "Узнайте, как браузерный сжиматель изображений обрабатывает ваши файлы локально, без отправки на сервер.",
     termsTitle: "Условия использования | Compress",
     termsDescription: "Прочтите условия использования бесплатного браузерного инструмента сжатия.",
+    howItWorksTitle: "Как это работает | Compress",
+    howItWorksDescription:
+      "Узнайте, как Compress работает полностью в вашем браузере — без загрузки, без сервера, только открытые кодеки внутри Web Worker.",
   },
   hero: {
     eyebrow: "Только браузерный сжиматель",
@@ -967,11 +1354,56 @@ const ru: Dictionary = {
     siteLinkLabel: "Открыть secco.tech",
     privacy: "Приватность",
     terms: "Условия",
+    howItWorks: "Как это работает",
     github: "GitHub",
     linkedin: "LinkedIn",
     languageLabel: "Язык",
   },
   legal: EN_LEGAL, // TODO: translate legal copy for ru
+  howItWorks: {
+    eyebrow: "Как это работает",
+    heading: "Как это работает",
+    intro:
+      "Compress работает полностью в вашем браузере. Без загрузки, без сервера и без аккаунта. Ваши изображения остаются на вашем устройстве.",
+    simpleTitle: "Если коротко",
+    simpleBody: [
+      "Когда вы бросаете изображение в Compress, ваш браузер открывает его напрямую. Оно не уходит в интернет, и ничего не отправляется на наши серверы.",
+      "Затем мы перезаписываем изображение по более плотному рецепту — аккуратная переупаковка, после которой файл становится заметно меньше, но почти не отличается на вид. Вы выбираете качество и выходной формат; остальное делает браузер. По готовности вы скачиваете уменьшенный файл прямо со своего устройства.",
+    ],
+    technicalTitle: "Под капотом",
+    technicalIntro:
+      "Сжатие выполняется набором открытых кодеков, портированных из проекта Squoosh в WebAssembly. Они поставляются в виде семейства пакетов jSquash:",
+    codecs: [
+      {
+        name: "@jsquash/jpeg",
+        description:
+          "Оборачивает MozJPEG — настроенный Mozilla JPEG-кодировщик. С потерями. Ползунок качества напрямую соответствует шкале 1–100 MozJPEG; 75 — хороший вариант по умолчанию для фотографий.",
+      },
+      {
+        name: "@jsquash/png",
+        description:
+          "Оборачивает oxipng — оптимизатор без потерь на Rust. PNG переписывается с минимальным совместимым потоком deflate. Ползунок качества здесь не применяется — PNG всегда без потерь.",
+      },
+      {
+        name: "@jsquash/webp",
+        description:
+          "Оборачивает кодировщик libwebp от Google. С потерями. На большинстве фотографий выдаёт файлы примерно на 25% меньше, чем JPEG сопоставимого качества.",
+      },
+      {
+        name: "@jsquash/avif",
+        description:
+          "Оборачивает libavif от Alliance for Open Media. Кодировщик неподвижных изображений на AV1; самые маленькие файлы из четырёх форматов. Самый медленный в кодировании — поэтому в интерфейсе помечен как «экспериментальный».",
+      },
+    ],
+    technicalAfter: [
+      "Каждый кодек — модуль WebAssembly, скомпилированный код, работающий внутри вашего браузера почти со скоростью нативного. Все четыре загружаются в выделенный Web Worker, поэтому кодирование идёт вне основного потока. Благодаря этому страница остаётся отзывчивой даже при сжатии большой пачки фотографий.",
+      "Из воркера наружу выходят только сжатые байты, упакованные в Blob и предлагаемые вам для скачивания. Ни один сетевой запрос в этом потоке не несёт ваших данных изображений.",
+    ],
+    openSourceTitle: "Открытый исходный код",
+    openSourceBody:
+      "Compress — открытый проект. Воркер, адаптер кодеков, словарь 16 языков и интерфейс с приоритетом приватности — всё лежит в одном репозитории:",
+    viewOnGitHub: "Посмотреть на GitHub",
+  },
   theme: { toggleLight: "Светлая тема", toggleDark: "Тёмная тема" },
 };
 
@@ -987,6 +1419,9 @@ const ur: Dictionary = {
       "جانیں کہ نجی براؤزر بیسڈ امیج کمپریسر سرور اپلوڈ کے بغیر آپ کی فائلیں مقامی طور پر کیسے سنبھالتا ہے۔",
     termsTitle: "استعمال کی شرائط | Compress",
     termsDescription: "مفت براؤزر بیسڈ امیج کمپریشن ٹول استعمال کرنے کی شرائط پڑھیں۔",
+    howItWorksTitle: "یہ کیسے کام کرتا ہے | Compress",
+    howItWorksDescription:
+      "جانیے کہ Compress آپ کے براؤزر میں مکمل طور پر کیسے چلتا ہے — کوئی اپلوڈ نہیں، کوئی سرور نہیں، صرف Web Worker میں اوپن سورس کوڈیکس۔",
   },
   hero: {
     eyebrow: "صرف براؤزر امیج کمپریسر",
@@ -1063,11 +1498,56 @@ const ur: Dictionary = {
     siteLinkLabel: "secco.tech پر جائیں",
     privacy: "رازداری",
     terms: "شرائط",
+    howItWorks: "یہ کیسے کام کرتا ہے",
     github: "GitHub",
     linkedin: "LinkedIn",
     languageLabel: "زبان",
   },
   legal: EN_LEGAL, // TODO: translate legal copy for ur
+  howItWorks: {
+    eyebrow: "یہ کیسے کام کرتا ہے",
+    heading: "یہ کیسے کام کرتا ہے",
+    intro:
+      "Compress مکمل طور پر آپ کے براؤزر میں چلتا ہے۔ نہ اپلوڈ، نہ سرور، اور نہ ہی اکاؤنٹ۔ آپ کی تصاویر آپ کے ڈیوائس پر ہی رہتی ہیں۔",
+    simpleTitle: "آسان وضاحت",
+    simpleBody: [
+      "جب آپ Compress میں کوئی تصویر ڈراپ کرتے ہیں، آپ کا براؤزر اسے براہِ راست کھول لیتا ہے۔ تصویر کبھی انٹرنیٹ پر نہیں جاتی، اور ہمارے سرور کو کچھ نہیں بھیجا جاتا۔",
+      "اس کے بعد ہم تصویر کو ایک زیادہ مضبوط طریقے سے دوبارہ محفوظ کرتے ہیں — احتیاط سے کی گئی ری-پیکنگ جو فائل کو نمایاں طور پر چھوٹا کر دیتی ہے، اور نظر آنے میں فرق نہ ہونے کے برابر ہوتا ہے۔ آپ کوالٹی اور آؤٹ پٹ فارمیٹ منتخب کرتے ہیں؛ باقی کام براؤزر کرتا ہے۔ مکمل ہونے پر آپ چھوٹی فائل سیدھے اپنے ڈیوائس سے ڈاؤن لوڈ کر لیتے ہیں۔",
+    ],
+    technicalTitle: "اندر کی بات",
+    technicalIntro:
+      "کمپریشن چند اوپن سورس کوڈیکس پر چلتا ہے، جنہیں Squoosh پروجیکٹ سے WebAssembly پر پورٹ کیا گیا ہے۔ یہ jSquash پیکجز کی صورت میں آتے ہیں:",
+    codecs: [
+      {
+        name: "@jsquash/jpeg",
+        description:
+          "Mozilla کے ٹیون کیے گئے JPEG اینکوڈر MozJPEG کو ریپ کرتا ہے۔ لاسی۔ کوالٹی سلائیڈر براہِ راست MozJPEG کے 1–100 اسکیل سے میچ ہوتا ہے؛ تصاویر کے لیے 75 ایک اچھا ڈیفالٹ ہے۔",
+      },
+      {
+        name: "@jsquash/png",
+        description:
+          "Rust پر مبنی لاسلیس آپٹیمائزر oxipng کو ریپ کرتا ہے۔ PNG آؤٹ پٹ کو ممکنہ سب سے چھوٹے deflate اسٹریم کے ساتھ دوبارہ لکھا جاتا ہے۔ کوالٹی سلائیڈر یہاں لاگو نہیں ہوتی — PNG ہمیشہ لاسلیس ہوتا ہے۔",
+      },
+      {
+        name: "@jsquash/webp",
+        description:
+          "Google کے libwebp اینکوڈر کو ریپ کرتا ہے۔ لاسی۔ زیادہ تر تصاویر کے لیے، یہ ہم پلّہ کوالٹی والے JPEG سے تقریباً 25% چھوٹی فائلیں بناتا ہے۔",
+      },
+      {
+        name: "@jsquash/avif",
+        description:
+          "Alliance for Open Media کے libavif کو ریپ کرتا ہے۔ AV1 اسٹل اینکوڈر، چاروں فارمیٹس میں سب سے چھوٹی فائلیں بناتا ہے۔ اینکوڈ کرنے میں سب سے سست — اسی لیے UI میں «تجرباتی» کہا گیا ہے۔",
+      },
+    ],
+    technicalAfter: [
+      "ہر کوڈک ایک WebAssembly ماڈیول ہے — کمپائل شدہ کوڈ جو آپ کے براؤزر کے اندر تقریباً نیٹیو رفتار سے چلتا ہے۔ ہم چاروں کو ایک مخصوص Web Worker میں لوڈ کرتے ہیں، تاکہ اینکوڈنگ کا کام مین تھریڈ سے باہر ہو۔ یہی وجہ ہے کہ بڑی تصاویر کے بیچ کو کمپریس کرتے وقت بھی صفحہ ریسپانسو رہتا ہے۔",
+      "Worker سے سوائے کمپریس شدہ بائٹس کے کچھ باہر نہیں جاتا؛ انہیں Blob میں لپیٹ کر آپ کو ڈاؤن لوڈ کے لیے پیش کیا جاتا ہے۔ اس عمل کے کسی بھی مرحلے پر کوئی نیٹ ورک درخواست آپ کی تصویر کا ڈیٹا نہیں لے جاتی۔",
+    ],
+    openSourceTitle: "اوپن سورس",
+    openSourceBody:
+      "Compress اوپن سورس ہے۔ Worker، کوڈک اڈاپٹر، 16 زبانوں کی لغت اور رازداری-اول UI — سب ایک ہی رپوزیٹری میں ہیں:",
+    viewOnGitHub: "GitHub پر دیکھیں",
+  },
   theme: { toggleLight: "ہلکی تھیم پر سوئچ کریں", toggleDark: "گہری تھیم پر سوئچ کریں" },
 };
 
@@ -1083,6 +1563,9 @@ const id: Dictionary = {
       "Pelajari bagaimana pengompres gambar berbasis peramban menangani file Anda secara lokal tanpa diunggah.",
     termsTitle: "Ketentuan Penggunaan | Compress",
     termsDescription: "Baca ketentuan penggunaan alat kompresi gambar gratis berbasis peramban.",
+    howItWorksTitle: "Cara kerja | Compress",
+    howItWorksDescription:
+      "Pelajari bagaimana Compress berjalan sepenuhnya di peramban Anda — tanpa unggah, tanpa server, hanya codec open source di Web Worker.",
   },
   hero: {
     eyebrow: "Pengompres gambar khusus peramban",
@@ -1158,11 +1641,56 @@ const id: Dictionary = {
     siteLinkLabel: "Kunjungi secco.tech",
     privacy: "Privasi",
     terms: "Ketentuan",
+    howItWorks: "Cara kerja",
     github: "GitHub",
     linkedin: "LinkedIn",
     languageLabel: "Bahasa",
   },
   legal: EN_LEGAL, // TODO: translate legal copy for id
+  howItWorks: {
+    eyebrow: "Cara kerja",
+    heading: "Cara kerja",
+    intro:
+      "Compress berjalan sepenuhnya di peramban Anda. Tanpa unggah, tanpa server, dan tanpa akun. Gambar Anda tetap di perangkat Anda.",
+    simpleTitle: "Versi sederhana",
+    simpleBody: [
+      "Saat Anda menjatuhkan gambar ke Compress, peramban Anda membukanya langsung. Gambar tidak pernah melintasi internet, dan tidak ada yang dikirim ke server kami.",
+      "Kemudian kami menyimpan ulang gambar dengan resep yang lebih padat — pengemasan ulang yang cermat sehingga ukurannya jauh lebih kecil tanpa terlihat berbeda secara mencolok. Anda memilih kualitas dan format keluaran; peramban yang melakukan sisanya. Setelah selesai, Anda mengunduh berkas yang lebih kecil langsung dari perangkat Anda.",
+    ],
+    technicalTitle: "Di balik layar",
+    technicalIntro:
+      "Kompresi berjalan di atas sekumpulan codec open source yang diport dari proyek Squoosh ke WebAssembly. Mereka dirilis sebagai keluarga paket jSquash:",
+    codecs: [
+      {
+        name: "@jsquash/jpeg",
+        description:
+          "Membungkus MozJPEG, encoder JPEG yang disetel Mozilla. Lossy. Penggeser kualitas memetakan langsung ke skala 1–100 MozJPEG; 75 adalah default yang baik untuk foto.",
+      },
+      {
+        name: "@jsquash/png",
+        description:
+          "Membungkus oxipng, pengoptimal lossless berbasis Rust. Keluaran PNG ditulis ulang dengan aliran deflate paling kecil yang cocok. Penggeser kualitas tidak berlaku di sini — PNG selalu lossless.",
+      },
+      {
+        name: "@jsquash/webp",
+        description:
+          "Membungkus encoder libwebp dari Google. Lossy. Menghasilkan berkas sekitar 25% lebih kecil daripada JPEG dengan kualitas setara untuk sebagian besar foto.",
+      },
+      {
+        name: "@jsquash/avif",
+        description:
+          "Membungkus libavif dari Alliance for Open Media. Encoder AV1 untuk citra diam, menghasilkan berkas terkecil dari keempat format. Paling lambat dalam encoding — karenanya ditandai sebagai “eksperimental” di antarmuka.",
+      },
+    ],
+    technicalAfter: [
+      "Setiap codec adalah modul WebAssembly — kode terkompilasi yang berjalan dengan kecepatan mendekati native di dalam peramban Anda. Kami memuat keempatnya di dalam Web Worker khusus, sehingga pekerjaan encoding terjadi di luar utas utama. Itulah mengapa halaman tetap responsif saat Anda mengompresi sejumlah foto besar.",
+      "Yang keluar dari worker hanyalah byte terkompresi, yang dibungkus dalam Blob dan disajikan kepada Anda sebagai unduhan. Tidak ada permintaan jaringan yang membawa data gambar Anda di tahap manapun dalam alur ini.",
+    ],
+    openSourceTitle: "Open source",
+    openSourceBody:
+      "Compress adalah open source. Worker, adaptor codec, kamus 16 bahasa, dan UI yang mengutamakan privasi semuanya hidup di satu repositori:",
+    viewOnGitHub: "Lihat di GitHub",
+  },
   theme: { toggleLight: "Beralih ke tema terang", toggleDark: "Beralih ke tema gelap" },
 };
 
@@ -1179,6 +1707,9 @@ const de: Dictionary = {
     termsTitle: "Nutzungsbedingungen | Compress",
     termsDescription:
       "Lies die Bedingungen für die Nutzung des kostenlosen browserbasierten Bildkompressors.",
+    howItWorksTitle: "Wie es funktioniert | Compress",
+    howItWorksDescription:
+      "Erfahre, wie Compress vollständig in deinem Browser läuft — kein Upload, kein Server, nur Open-Source-Codecs in einem Web Worker.",
   },
   hero: {
     eyebrow: "Browser-only Bildkompressor",
@@ -1256,11 +1787,56 @@ const de: Dictionary = {
     siteLinkLabel: "secco.tech besuchen",
     privacy: "Datenschutz",
     terms: "Bedingungen",
+    howItWorks: "Wie es funktioniert",
     github: "GitHub",
     linkedin: "LinkedIn",
     languageLabel: "Sprache",
   },
   legal: EN_LEGAL, // TODO: translate legal copy for de
+  howItWorks: {
+    eyebrow: "Wie es funktioniert",
+    heading: "Wie es funktioniert",
+    intro:
+      "Compress läuft vollständig in deinem Browser. Kein Upload, kein Server, kein Konto. Deine Bilder bleiben auf deinem Gerät.",
+    simpleTitle: "Die einfache Erklärung",
+    simpleBody: [
+      "Wenn du ein Bild in Compress fallen lässt, öffnet dein Browser es direkt. Es reist nie durchs Internet, und nichts wird an unsere Server geschickt.",
+      "Wir speichern das Bild dann mit einem dichteren Rezept neu — eine sorgfältige Neuverpackung, die die Datei deutlich kleiner macht, ohne dass es sichtbar schlechter aussieht. Du wählst Qualität und Ausgabeformat; den Rest macht der Browser. Wenn fertig, lädst du die kleinere Datei direkt von deinem eigenen Gerät herunter.",
+    ],
+    technicalTitle: "Unter der Haube",
+    technicalIntro:
+      "Die Kompression läuft auf einer Reihe von Open-Source-Codecs, die vom Squoosh-Projekt nach WebAssembly portiert wurden. Sie kommen als jSquash-Paketfamilie:",
+    codecs: [
+      {
+        name: "@jsquash/jpeg",
+        description:
+          "Kapselt MozJPEG, Mozillas getunten JPEG-Encoder. Verlustbehaftet. Der Qualitätsregler bildet direkt auf MozJPEGs 1–100-Skala ab; 75 ist ein guter Standardwert für Fotos.",
+      },
+      {
+        name: "@jsquash/png",
+        description:
+          "Kapselt oxipng, einen verlustfreien Optimierer in Rust. PNG-Ausgaben werden mit dem kleinsten passenden Deflate-Strom neu geschrieben. Der Qualitätsregler gilt hier nicht — PNG ist immer verlustfrei.",
+      },
+      {
+        name: "@jsquash/webp",
+        description:
+          "Kapselt Googles libwebp-Encoder. Verlustbehaftet. Liefert für die meisten Fotos Dateien, die etwa 25 % kleiner sind als ein JPEG vergleichbarer Qualität.",
+      },
+      {
+        name: "@jsquash/avif",
+        description:
+          "Kapselt libavif der Alliance for Open Media. AV1-Stillbild-Encoder, liefert die kleinsten Dateien aller vier Formate. Am langsamsten beim Encodieren — daher in der UI als „experimentell“ gekennzeichnet.",
+      },
+    ],
+    technicalAfter: [
+      "Jeder Codec ist ein WebAssembly-Modul — kompilierter Code, der innerhalb deines Browsers fast nativ schnell läuft. Wir laden alle vier in einen eigenen Web Worker, sodass die Codierungsarbeit außerhalb des Hauptthreads passiert. Genau deshalb bleibt die Seite reaktiv, wenn du einen Stapel großer Fotos komprimierst.",
+      "Aus dem Worker geht nichts heraus außer den komprimierten Bytes, die in einen Blob verpackt und dir als Download angeboten werden. In diesem Ablauf trägt keine Netzwerkanfrage deine Bilddaten irgendwohin.",
+    ],
+    openSourceTitle: "Open Source",
+    openSourceBody:
+      "Compress ist Open Source. Worker, Codec-Adapter, das Wörterbuch der 16 Sprachen und die datenschutzorientierte UI leben alle im selben Repository:",
+    viewOnGitHub: "Auf GitHub ansehen",
+  },
   theme: { toggleLight: "Zum hellen Theme wechseln", toggleDark: "Zum dunklen Theme wechseln" },
 };
 
@@ -1276,6 +1852,9 @@ const ja: Dictionary = {
       "ブラウザベースの画像圧縮ツールがサーバーへアップロードせずにファイルをどう扱うかをご紹介します。",
     termsTitle: "利用規約 | Compress",
     termsDescription: "無料のブラウザベース画像圧縮ツールの利用規約をお読みください。",
+    howItWorksTitle: "仕組み | Compress",
+    howItWorksDescription:
+      "Compress がどのようにあなたのブラウザだけで動くのかをご紹介します。アップロードなし、サーバーなし、Web Worker 内のオープンソースコーデックだけです。",
   },
   hero: {
     eyebrow: "ブラウザ専用の画像圧縮ツール",
@@ -1351,11 +1930,56 @@ const ja: Dictionary = {
     siteLinkLabel: "secco.tech を開く",
     privacy: "プライバシー",
     terms: "利用規約",
+    howItWorks: "仕組み",
     github: "GitHub",
     linkedin: "LinkedIn",
     languageLabel: "言語",
   },
   legal: EN_LEGAL, // TODO: translate legal copy for ja
+  howItWorks: {
+    eyebrow: "仕組み",
+    heading: "仕組み",
+    intro:
+      "Compress はあなたのブラウザ内だけで動作します。アップロードもサーバーもアカウントも不要です。画像はあなたの端末にとどまります。",
+    simpleTitle: "やさしい説明",
+    simpleBody: [
+      "Compress に画像をドロップすると、あなたのブラウザがその画像を直接開きます。インターネットを通って移動することはなく、当方のサーバーには何も送られません。",
+      "次に、画像をよりきつい「レシピ」で再保存します — 見た目はほとんど変えないまま、ファイルを大幅に小さくする丁寧な再パッケージングです。あなたは品質と出力フォーマットを選ぶだけで、残りはブラウザが行います。完了すると、より小さくなったファイルをご自分の端末から直接ダウンロードできます。",
+    ],
+    technicalTitle: "内部の仕組み",
+    technicalIntro:
+      "圧縮は、Squoosh プロジェクトから WebAssembly に移植された一連のオープンソース・コーデックの上で動作します。これらは jSquash パッケージ群として提供されています:",
+    codecs: [
+      {
+        name: "@jsquash/jpeg",
+        description:
+          "Mozilla がチューニングした JPEG エンコーダ MozJPEG をラップしています。非可逆。品質スライダーは MozJPEG の 1〜100 スケールに直接対応し、写真には 75 が良いデフォルトです。",
+      },
+      {
+        name: "@jsquash/png",
+        description:
+          "Rust 製の可逆オプティマイザ oxipng をラップしています。PNG 出力は、最も小さい互換 deflate ストリームで書き直されます。PNG は常に可逆なので、品質スライダーは適用されません。",
+      },
+      {
+        name: "@jsquash/webp",
+        description:
+          "Google の libwebp エンコーダをラップしています。非可逆。多くの写真で、同等品質の JPEG よりおよそ 25% 小さいファイルを生成します。",
+      },
+      {
+        name: "@jsquash/avif",
+        description:
+          "Alliance for Open Media の libavif をラップしています。AV1 ベースの静止画エンコーダで、4 つのフォーマットの中で最も小さいファイルになります。エンコードは最も遅く、そのため UI 上では「実験的」と表示されます。",
+      },
+    ],
+    technicalAfter: [
+      "各コーデックは WebAssembly モジュール、すなわちあなたのブラウザ内でネイティブに近い速度で動くコンパイル済みコードです。4 つすべてを専用の Web Worker にロードしているため、エンコード作業はメインスレッドの外で行われます。これが、大きな写真のバッチを圧縮していてもページが応答し続ける理由です。",
+      "ワーカーから外に出るのは圧縮済みのバイト列だけで、それらは Blob にまとめられてダウンロードとして提示されます。このフローのどの段階でも、あなたの画像データを運ぶネットワークリクエストは存在しません。",
+    ],
+    openSourceTitle: "オープンソース",
+    openSourceBody:
+      "Compress はオープンソースです。ワーカー、コーデックアダプター、16 言語の辞書、プライバシー優先の UI — そのすべてが 1 つのリポジトリにあります:",
+    viewOnGitHub: "GitHub で見る",
+  },
   theme: { toggleLight: "ライトテーマに切り替え", toggleDark: "ダークテーマに切り替え" },
 };
 
@@ -1371,6 +1995,9 @@ const sw: Dictionary = {
       "Jifunze jinsi mbano wa picha wa faragha unaotumika kivinjarini unavyoshughulikia faili zako kienyeji bila kupakia kwenye seva.",
     termsTitle: "Masharti ya Matumizi | Compress",
     termsDescription: "Soma masharti ya kutumia chombo cha bure cha kubana picha kinachofanya kazi kivinjarini.",
+    howItWorksTitle: "Jinsi inavyofanya kazi | Compress",
+    howItWorksDescription:
+      "Jifunze jinsi Compress inavyofanya kazi kabisa kwenye kivinjari chako — bila kupakia, bila seva, ni codec za chanzo huria tu ndani ya Web Worker.",
   },
   hero: {
     eyebrow: "Mbano wa picha wa kivinjari pekee",
@@ -1447,11 +2074,56 @@ const sw: Dictionary = {
     siteLinkLabel: "Tembelea secco.tech",
     privacy: "Faragha",
     terms: "Masharti",
+    howItWorks: "Jinsi inavyofanya kazi",
     github: "GitHub",
     linkedin: "LinkedIn",
     languageLabel: "Lugha",
   },
   legal: EN_LEGAL, // TODO: translate legal copy for sw
+  howItWorks: {
+    eyebrow: "Jinsi inavyofanya kazi",
+    heading: "Jinsi inavyofanya kazi",
+    intro:
+      "Compress hufanya kazi kabisa ndani ya kivinjari chako. Hakuna upakiaji, hakuna seva, na hakuna akaunti. Picha zako zinabaki kwenye kifaa chako.",
+    simpleTitle: "Kwa lugha rahisi",
+    simpleBody: [
+      "Unapodondosha picha ndani ya Compress, kivinjari chako huifungua moja kwa moja. Haisafiri kupitia mtandao, wala hakuna kinachotumwa kwa seva zetu.",
+      "Kisha tunaihifadhi tena picha kwa mtindo uliosongana zaidi — ufungashaji wa makini unaopunguza ukubwa wa faili sana bila kuonekana tofauti kubwa. Wewe huchagua ubora na muundo wa matokeo; kivinjari hufanya yaliyobaki. Inapokamilika, unapakua faili ndogo moja kwa moja kutoka kifaa chako.",
+    ],
+    technicalTitle: "Ndani ya pazia",
+    technicalIntro:
+      "Mbano hutegemea kundi la codec za chanzo huria zilizohamishwa kutoka mradi wa Squoosh hadi WebAssembly. Zinasambazwa kama familia ya vifurushi vya jSquash:",
+    codecs: [
+      {
+        name: "@jsquash/jpeg",
+        description:
+          "Inafunika MozJPEG, kichanganyaji cha JPEG kilichorekebishwa na Mozilla. Cha hasara (lossy). Sliding ya ubora inaungana moja kwa moja na kipimo cha 1–100 cha MozJPEG; 75 ni chaguo zuri kwa picha.",
+      },
+      {
+        name: "@jsquash/png",
+        description:
+          "Inafunika oxipng, kiboresha cha bila hasara kilichoandikwa kwa Rust. Matokeo ya PNG yanaandikwa upya kwa mkondo mdogo zaidi wa deflate. Sliding ya ubora haifanyi kazi hapa — PNG huwa daima bila hasara.",
+      },
+      {
+        name: "@jsquash/webp",
+        description:
+          "Inafunika kichanganyaji cha libwebp kutoka Google. Cha hasara. Hutoa faili karibu 25% ndogo kuliko JPEG yenye ubora sawa kwa picha nyingi.",
+      },
+      {
+        name: "@jsquash/avif",
+        description:
+          "Inafunika libavif kutoka Alliance for Open Media. Kichanganyaji cha picha tuli cha AV1, kinatoa faili ndogo zaidi kati ya muundo wote nne. Pole zaidi katika uchanganyaji — kwa hivyo imewekwa alama ya “majaribio” kwenye UI.",
+      },
+    ],
+    technicalAfter: [
+      "Kila codec ni moduli ya WebAssembly — msimbo uliojengwa unaofanya kazi karibu na kasi ya asili ndani ya kivinjari chako. Tunapakia zote nne ndani ya Web Worker maalum, ili kazi ya kuchanganya ifanyike nje ya nyuzi kuu. Hii ndiyo sababu ukurasa unabaki ukijibu unapobana picha kubwa nyingi kwa pamoja.",
+      "Kutoka kwa worker, hakuna kinachotoka isipokuwa baiti zilizobanwa, ambazo hufungwa katika Blob na kukuletea kama upakuaji. Hakuna ombi la mtandao linalobeba data ya picha yako wakati wowote katika mfumo huu.",
+    ],
+    openSourceTitle: "Chanzo huria",
+    openSourceBody:
+      "Compress ni chanzo huria. Worker, kibadilishaji cha codec, kamusi ya lugha 16, na UI inayotanguliza faragha — vyote viko katika hifadhi moja:",
+    viewOnGitHub: "Tazama kwenye GitHub",
+  },
   theme: { toggleLight: "Badilisha mandhari nyepesi", toggleDark: "Badilisha mandhari nyeusi" },
 };
 
@@ -1467,6 +2139,9 @@ const tr: Dictionary = {
       "Tarayıcı tabanlı özel sıkıştırıcının dosyalarınızı sunucuya yüklemeden nasıl yerel olarak işlediğini öğrenin.",
     termsTitle: "Kullanım Şartları | Compress",
     termsDescription: "Ücretsiz tarayıcı tabanlı görsel sıkıştırma aracının kullanım şartlarını okuyun.",
+    howItWorksTitle: "Nasıl çalışır | Compress",
+    howItWorksDescription:
+      "Compress'in tamamen tarayıcınızda nasıl çalıştığını öğrenin — yükleme yok, sunucu yok, sadece Web Worker içinde açık kaynak codec'ler.",
   },
   hero: {
     eyebrow: "Yalnızca tarayıcı görsel sıkıştırıcı",
@@ -1543,11 +2218,56 @@ const tr: Dictionary = {
     siteLinkLabel: "secco.tech'i ziyaret et",
     privacy: "Gizlilik",
     terms: "Şartlar",
+    howItWorks: "Nasıl çalışır",
     github: "GitHub",
     linkedin: "LinkedIn",
     languageLabel: "Dil",
   },
   legal: EN_LEGAL, // TODO: translate legal copy for tr
+  howItWorks: {
+    eyebrow: "Nasıl çalışır",
+    heading: "Nasıl çalışır",
+    intro:
+      "Compress tamamen tarayıcınızda çalışır. Yükleme, sunucu ve hesap gerekmez. Görselleriniz cihazınızda kalır.",
+    simpleTitle: "Basit anlatım",
+    simpleBody: [
+      "Compress'e bir görsel bıraktığınızda, tarayıcınız onu doğrudan açar. İnternet üzerinden bir yere gitmez ve sunucularımıza hiçbir şey gönderilmez.",
+      "Sonra görseli daha sıkı bir tarifle yeniden kaydederiz — dosyayı belirgin biçimde küçülten ama gözle farkı zor seçilen özenli bir paketleme. Kaliteyi ve çıktı formatını siz seçersiniz, gerisini tarayıcı halleder. İşlem bittiğinde küçük dosyayı doğrudan kendi cihazınızdan indirirsiniz.",
+    ],
+    technicalTitle: "Kaputun altında",
+    technicalIntro:
+      "Sıkıştırma, Squoosh projesinden WebAssembly'ye taşınmış açık kaynaklı codec'ler üzerinde çalışır. Bunlar jSquash paket ailesi olarak sunulur:",
+    codecs: [
+      {
+        name: "@jsquash/jpeg",
+        description:
+          "Mozilla'nın ince ayar yaptığı JPEG kodlayıcı MozJPEG'i sarmalar. Kayıplı. Kalite sürgüsü doğrudan MozJPEG'in 1–100 ölçeğine eşlenir; fotoğraflar için 75 iyi bir varsayılandır.",
+      },
+      {
+        name: "@jsquash/png",
+        description:
+          "Rust tabanlı kayıpsız iyileştirici oxipng'yi sarmalar. PNG çıktısı, uyumlu en küçük deflate akışıyla yeniden yazılır. Kalite sürgüsü burada uygulanmaz — PNG her zaman kayıpsızdır.",
+      },
+      {
+        name: "@jsquash/webp",
+        description:
+          "Google'ın libwebp kodlayıcısını sarmalar. Kayıplı. Çoğu fotoğraf için eşdeğer kalitedeki JPEG'den yaklaşık %25 daha küçük dosyalar üretir.",
+      },
+      {
+        name: "@jsquash/avif",
+        description:
+          "Alliance for Open Media'nın libavif'ini sarmalar. AV1 sabit görüntü kodlayıcı, dört format arasında en küçük dosyaları üretir. Kodlamada en yavaş olanı — bu yüzden arayüzde 'deneysel' olarak işaretlenir.",
+      },
+    ],
+    technicalAfter: [
+      "Her codec bir WebAssembly modülüdür — tarayıcınızın içinde neredeyse yerel hızda çalışan derlenmiş kod. Dördünü de özel bir Web Worker içine yüklüyoruz, böylece kodlama işi ana iş parçacığının dışında yürür. Büyük fotoğraf yığınlarını sıkıştırırken sayfanın akıcı kalmasının nedeni budur.",
+      "Worker'dan dışarı sıkıştırılmış baytlardan başka hiçbir şey çıkmaz; bunlar bir Blob içine sarılır ve size indirme olarak sunulur. Bu akışın hiçbir aşamasında görsel verilerinizi taşıyan bir ağ isteği bulunmaz.",
+    ],
+    openSourceTitle: "Açık kaynak",
+    openSourceBody:
+      "Compress açık kaynaktır. Worker, codec adaptörü, 16 dillik sözlük ve gizlilik-öncelikli arayüz — hepsi tek bir depoda yaşar:",
+    viewOnGitHub: "GitHub'da görüntüle",
+  },
   theme: { toggleLight: "Açık temaya geç", toggleDark: "Koyu temaya geç" },
 };
 
@@ -1563,6 +2283,9 @@ const vi: Dictionary = {
       "Tìm hiểu cách trình nén ảnh riêng tư xử lý tệp tại chỗ trong trình duyệt mà không cần tải lên máy chủ.",
     termsTitle: "Điều khoản sử dụng | Compress",
     termsDescription: "Đọc các điều khoản khi sử dụng công cụ nén ảnh miễn phí chạy trong trình duyệt.",
+    howItWorksTitle: "Cách hoạt động | Compress",
+    howItWorksDescription:
+      "Tìm hiểu cách Compress chạy hoàn toàn trong trình duyệt của bạn — không tải lên, không máy chủ, chỉ có các codec mã nguồn mở trong một Web Worker.",
   },
   hero: {
     eyebrow: "Trình nén ảnh chỉ trong trình duyệt",
@@ -1638,11 +2361,56 @@ const vi: Dictionary = {
     siteLinkLabel: "Truy cập secco.tech",
     privacy: "Bảo mật",
     terms: "Điều khoản",
+    howItWorks: "Cách hoạt động",
     github: "GitHub",
     linkedin: "LinkedIn",
     languageLabel: "Ngôn ngữ",
   },
   legal: EN_LEGAL, // TODO: translate legal copy for vi
+  howItWorks: {
+    eyebrow: "Cách hoạt động",
+    heading: "Cách hoạt động",
+    intro:
+      "Compress chạy hoàn toàn trong trình duyệt của bạn. Không tải lên, không máy chủ, không tài khoản. Ảnh của bạn ở lại trên thiết bị của bạn.",
+    simpleTitle: "Phiên bản đơn giản",
+    simpleBody: [
+      "Khi bạn thả một bức ảnh vào Compress, trình duyệt mở ảnh đó trực tiếp. Ảnh không bao giờ đi qua internet, và không có gì được gửi đến máy chủ của chúng tôi.",
+      "Sau đó chúng tôi lưu lại ảnh bằng một “công thức” chặt chẽ hơn — một cách đóng gói cẩn thận giúp tệp nhỏ hơn đáng kể mà nhìn gần như không khác. Bạn chọn chất lượng và định dạng đầu ra; trình duyệt làm phần còn lại. Khi xong, bạn tải tệp nhỏ hơn trực tiếp từ thiết bị của mình.",
+    ],
+    technicalTitle: "Bên trong",
+    technicalIntro:
+      "Việc nén dựa trên một tập hợp các codec mã nguồn mở, được chuyển từ dự án Squoosh sang WebAssembly. Chúng được phát hành dưới dạng họ gói jSquash:",
+    codecs: [
+      {
+        name: "@jsquash/jpeg",
+        description:
+          "Bao bọc MozJPEG, bộ mã hóa JPEG được Mozilla tinh chỉnh. Có mất dữ liệu (lossy). Thanh trượt chất lượng ánh xạ trực tiếp tới thang 1–100 của MozJPEG; 75 là giá trị mặc định tốt cho ảnh chụp.",
+      },
+      {
+        name: "@jsquash/png",
+        description:
+          "Bao bọc oxipng, một trình tối ưu không mất dữ liệu viết bằng Rust. Đầu ra PNG được ghi lại với dòng deflate tương thích nhỏ nhất. Thanh trượt chất lượng không áp dụng ở đây — PNG luôn luôn lossless.",
+      },
+      {
+        name: "@jsquash/webp",
+        description:
+          "Bao bọc bộ mã hóa libwebp của Google. Lossy. Với hầu hết các ảnh, tạo ra tệp nhỏ hơn khoảng 25% so với JPEG cùng chất lượng.",
+      },
+      {
+        name: "@jsquash/avif",
+        description:
+          "Bao bọc libavif của Alliance for Open Media. Bộ mã hóa ảnh tĩnh AV1, tạo ra các tệp nhỏ nhất trong bốn định dạng. Chậm nhất khi mã hóa — vì vậy được đánh dấu là 'thử nghiệm' trên giao diện.",
+      },
+    ],
+    technicalAfter: [
+      "Mỗi codec là một mô-đun WebAssembly — mã đã biên dịch chạy ở tốc độ gần như native bên trong trình duyệt của bạn. Chúng tôi tải cả bốn vào một Web Worker chuyên dụng, để công việc mã hóa diễn ra ngoài luồng chính. Đó là lý do trang vẫn phản hồi mượt mà khi bạn nén một loạt ảnh lớn.",
+      "Không có gì rời khỏi worker ngoài các byte đã nén; chúng được gói trong một Blob và được cung cấp cho bạn dưới dạng tải xuống. Không có yêu cầu mạng nào mang dữ liệu ảnh của bạn ở bất kỳ giai đoạn nào của luồng này.",
+    ],
+    openSourceTitle: "Mã nguồn mở",
+    openSourceBody:
+      "Compress là mã nguồn mở. Worker, bộ chuyển đổi codec, từ điển 16 ngôn ngữ và giao diện ưu tiên quyền riêng tư đều nằm trong cùng một kho:",
+    viewOnGitHub: "Xem trên GitHub",
+  },
   theme: { toggleLight: "Chuyển sang giao diện sáng", toggleDark: "Chuyển sang giao diện tối" },
 };
 
