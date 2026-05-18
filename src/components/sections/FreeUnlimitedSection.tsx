@@ -22,7 +22,7 @@ export function FreeUnlimitedSection() {
           {freeSection.heading}
         </h2>
         <p className="text-text-muted max-w-2xl">{freeSection.body}</p>
-        <ul className="flex flex-wrap gap-2 pt-2">
+        {/* <ul className="flex flex-wrap gap-2 pt-2">
           {freeSection.chips.map((chip) => (
             <li
               key={chip}
@@ -31,7 +31,7 @@ export function FreeUnlimitedSection() {
               {chip}
             </li>
           ))}
-        </ul>
+        </ul> */}
         <p className="text-xs text-text-muted">{freeSection.disclaimer}</p>
       </div>
     </section>

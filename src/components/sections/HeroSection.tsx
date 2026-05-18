@@ -33,7 +33,6 @@ export function HeroSection() {
           </li>
         ))}
       </ul>
-      <p className="text-sm text-text-muted max-w-2xl mx-auto pt-2">{hero.overview}</p>
     </section>
   );
 }

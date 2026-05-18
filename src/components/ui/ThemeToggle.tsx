@@ -10,11 +10,35 @@ export function ThemeToggle({ label }: { label: string }) {
   return (
     <button
       type="button"
-      onClick={toggleTheme}
+      role="switch"
+      aria-checked={isDark}
       aria-label={label}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface text-text-muted hover:text-accent hover:border-accent/40 transition-colors"
+      onClick={toggleTheme}
+      className="relative inline-flex h-5 w-8 shrink-0 cursor-pointer items-center"
     >
-      {isDark ? <Sun size={16} aria-hidden /> : <Moon size={16} aria-hidden />}
+      {/* Track: slim pill centered vertically, thumb overhangs it */}
+      <span
+        aria-hidden
+        className={`block h-3.5 w-full rounded-full transition-colors ${
+          isDark ? "bg-accent/40" : "bg-text-muted/30"
+        }`}
+      />
+
+      {/* Thumb: 20px circle sliding from left to right */}
+      <span
+        aria-hidden
+        className={`absolute top-1/2 inline-flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full shadow-md transition-all duration-300 ease-out ${
+          isDark
+            ? "left-3 bg-accent text-white"
+            : "left-0 bg-surface-elevated text-text-muted ring-1 ring-border"
+        }`}
+      >
+        {isDark ? (
+          <Moon size={11} aria-hidden />
+        ) : (
+          <Sun size={11} aria-hidden />
+        )}
+      </span>
     </button>
   );
 }
