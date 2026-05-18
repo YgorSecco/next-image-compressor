@@ -1,17 +1,18 @@
-import { PageShell } from "@/components/layout/PageShell";
-import { HeroSection } from "@/components/sections/HeroSection";
-import { AdBanner } from "@/components/ads/AdBanner";
-import { ImageCompressor } from "@/components/compressor/ImageCompressor";
-import { PrivacySecuritySection } from "@/components/sections/PrivacySecuritySection";
+import type { Metadata } from "next";
+import { LocaleRedirect } from "@/components/seo/LocaleRedirect";
+import { DEFAULT_LOCALE } from "@/i18n/config";
 
-export default function HomePage() {
-  return (
-    <PageShell>
-      <HeroSection />
-      <AdBanner slot="top-home" />
-      <ImageCompressor />
-      <AdBanner slot="mid-home" />
-      <PrivacySecuritySection />
-    </PageShell>
-  );
+export const metadata: Metadata = {
+  title: "Compress — Free Private Image Compressor",
+  description:
+    "Compress JPEG, PNG, WebP and AVIF images privately in your browser.",
+  // Tell crawlers to follow the redirect to the English version.
+  alternates: { canonical: `/${DEFAULT_LOCALE}` },
+  // The redirect is a JS hop for users and a <meta http-equiv="refresh"> for
+  // no-JS crawlers (rendered inside the component below).
+  robots: { index: false, follow: true },
+};
+
+export default function RootRedirect() {
+  return <LocaleRedirect />;
 }

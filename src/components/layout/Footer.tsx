@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { Github, Linkedin } from "lucide-react";
-import { useDictionary } from "@/components/providers/LanguageProvider";
+import { useDictionary, useLocale } from "@/components/providers/LanguageProvider";
 import { LanguageSelector } from "./LanguageSelector";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { GITHUB_URL, LINKEDIN_URL, SITE_URL } from "@/lib/constants";
 
 export function Footer() {
   const dict = useDictionary();
+  const locale = useLocale();
   const themeLabel = dict.theme.toggleLight;
 
   return (
@@ -51,19 +52,19 @@ export function Footer() {
           {/* Col 2: Legal */}
           <nav aria-label="Legal" className="flex flex-col gap-2 text-sm">
             <Link
-              href="/privacy"
+              href={`/${locale}/privacy`}
               className="self-start text-text-muted hover:text-accent transition-colors"
             >
               {dict.footer.privacy}
             </Link>
             <Link
-              href="/terms"
+              href={`/${locale}/terms`}
               className="self-start text-text-muted hover:text-accent transition-colors"
             >
               {dict.footer.terms}
             </Link>
             <Link
-              href="/how-it-works"
+              href={`/${locale}/how-it-works`}
               className="self-start text-text-muted hover:text-accent transition-colors"
             >
               {dict.footer.howItWorks}

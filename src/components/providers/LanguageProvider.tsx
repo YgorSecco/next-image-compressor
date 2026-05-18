@@ -5,12 +5,11 @@ import {
   useCallback,
   useContext,
   useEffect,
-  useSyncExternalStore,
 } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import {
   DEFAULT_LOCALE,
   STORAGE_KEY,
-  detectLocale,
   isRtl,
   isSupportedLocale,
 } from "@/i18n/config";
@@ -35,52 +34,49 @@ function applyDomLocale(locale: Locale) {
   document.documentElement.dir = isRtl(locale) ? "rtl" : "ltr";
 }
 
-// Subscribe to cross-tab storage changes so picking a language in one tab updates others.
-function subscribe(callback: () => void): () => void {
-  const handler = (e: StorageEvent) => {
-    if (e.key === STORAGE_KEY) callback();
-  };
-  window.addEventListener("storage", handler);
-  return () => window.removeEventListener("storage", handler);
+interface LanguageProviderProps {
+  initialLocale: Locale;
+  children: React.ReactNode;
 }
 
-function readLocale(): Locale {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (isSupportedLocale(stored)) return stored;
-  } catch {}
-  if (typeof navigator !== "undefined") {
-    return detectLocale(navigator.language);
-  }
-  return DEFAULT_LOCALE;
-}
+export function LanguageProvider({ initialLocale, children }: LanguageProviderProps) {
+  const router = useRouter();
+  const pathname = usePathname();
 
-function getServerLocale(): Locale {
-  return DEFAULT_LOCALE;
-}
-
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const locale = useSyncExternalStore(subscribe, readLocale, getServerLocale);
-
-  // Reflect the resolved locale on <html lang> and <html dir>. This runs after
-  // hydration when the snapshot might differ from the server's default.
+  // The URL is the source of truth for the current locale. Sync the DOM
+  // attributes and persist the preference for the root redirect.
   useEffect(() => {
-    applyDomLocale(locale);
-  }, [locale]);
-
-  const setLocale = useCallback((nextLocale: Locale) => {
+    applyDomLocale(initialLocale);
     try {
-      localStorage.setItem(STORAGE_KEY, nextLocale);
-      window.dispatchEvent(
-        new StorageEvent("storage", { key: STORAGE_KEY, newValue: nextLocale }),
-      );
+      localStorage.setItem(STORAGE_KEY, initialLocale);
     } catch {}
-    applyDomLocale(nextLocale);
-  }, []);
+  }, [initialLocale]);
+
+  const setLocale = useCallback(
+    (nextLocale: Locale) => {
+      // Replace the leading /<locale>/ segment in the current pathname.
+      const segments = (pathname ?? "/").split("/").filter(Boolean);
+      if (segments.length > 0 && isSupportedLocale(segments[0])) {
+        segments[0] = nextLocale;
+      } else {
+        segments.unshift(nextLocale);
+      }
+      const nextPath = "/" + segments.join("/");
+      try {
+        localStorage.setItem(STORAGE_KEY, nextLocale);
+      } catch {}
+      router.push(nextPath);
+    },
+    [pathname, router],
+  );
 
   return (
     <LanguageContext.Provider
-      value={{ locale, dictionary: DICTIONARIES[locale], setLocale }}
+      value={{
+        locale: initialLocale,
+        dictionary: DICTIONARIES[initialLocale],
+        setLocale,
+      }}
     >
       {children}
     </LanguageContext.Provider>
