@@ -3,6 +3,7 @@
 import decodeJpeg from "@jsquash/jpeg/decode";
 import encodeJpeg from "@jsquash/jpeg/encode";
 import decodePng from "@jsquash/png/decode";
+import encodePng from "@jsquash/png/encode";
 import decodeWebp from "@jsquash/webp/decode";
 import encodeWebp from "@jsquash/webp/encode";
 import decodeAvif from "@jsquash/avif/decode";
@@ -50,6 +51,10 @@ async function encode(imageData: ImageData, format: OutputFormat, quality: numbe
   }
   if (format === "webp") {
     return encodeWebp(imageData, { quality: clampedQuality });
+  }
+  if (format === "png") {
+    // PNG is lossless; quality is ignored.
+    return encodePng(imageData);
   }
   return encodeAvif(imageData, { quality: clampedQuality });
 }

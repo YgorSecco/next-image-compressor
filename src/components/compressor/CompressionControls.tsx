@@ -14,7 +14,7 @@ interface CompressionControlsProps {
   onCompress: () => void;
 }
 
-const FORMAT_OPTIONS: OutputFormat[] = ["jpeg", "webp", "avif"];
+const FORMAT_OPTIONS: OutputFormat[] = ["jpeg", "png", "webp", "avif"];
 
 export function CompressionControls({
   quality,

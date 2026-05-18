@@ -1,6 +1,6 @@
 export type CompressionStatus = "pending" | "compressing" | "complete" | "failed";
 
-export type OutputFormat = "jpeg" | "webp" | "avif";
+export type OutputFormat = "jpeg" | "png" | "webp" | "avif";
 
 export interface SelectedImage {
   id: string;

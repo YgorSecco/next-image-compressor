@@ -58,6 +58,7 @@ export interface Dictionary {
     outputFormat: string;
     formats: {
       jpeg: string;
+      png: string;
       webp: string;
       avif: string;
     };

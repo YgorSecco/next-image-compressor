@@ -10,6 +10,7 @@ import { calculateSavings, createOutputFilename } from "@/lib/format";
 
 const FORMAT_MIME: Record<OutputFormat, string> = {
   jpeg: "image/jpeg",
+  png: "image/png",
   webp: "image/webp",
   avif: "image/avif",
 };
